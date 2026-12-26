@@ -1,0 +1,1241 @@
+{
+  "tag": "inst0_q4_0",
+  "instance": 0,
+  "kv": "q4_0",
+  "ctx": 65536,
+  "e_gpu": 10,
+  "args": [
+    "-ngl",
+    "99",
+    "-fa",
+    "on",
+    "-ot",
+    "blk\\.(11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27)\\.ffn_.*_exps=CPU",
+    "-t",
+    "12",
+    "-tb",
+    "8",
+    "-b",
+    "512",
+    "-ub",
+    "128",
+    "-cram",
+    "512",
+    "-ctk",
+    "q4_0",
+    "-ctv",
+    "q4_0",
+    "--slot-save-path",
+    "/path/to"
+  ],
+  "safety_thresholds": {
+    "min_avail_phys_mb": 300,
+    "min_avail_commit_mb": 2048,
+    "min_vram_free_mb": 250,
+    "max_gpu_temp_c_sustained": 86,
+    "sustained_hot_consecutive_samples": 3,
+    "max_gpu_temp_c_instant": 93,
+    "cooldown_before_start_c": 62
+  },
+  "started_at": "2026-12-27T02:33:55+0800",
+  "docs": [
+    {
+      "mode": "P",
+      "depth": "8k",
+      "target": 7000,
+      "calibrated_prefill_tokens": 6870,
+      "slot_file": "doc_P_8k.bin",
+      "questions": [
+        {
+          "qid": "Q01_distractor_pair_a",
+          "ok": true,
+          "expected": [
+            "VX-4814",
+            "VX-4779"
+          ],
+          "answer": "P-03 对应密钥 VX-4814，P-14 对应密钥 VX-4779。",
+          "status": "ok",
+          "prompt_n": 6900,
+          "ttft_s": 0.482,
+          "decode_tps": 34.79,
+          "resource": {
+            "n_samples": 1,
+            "min_avail_phys_mb": 6308.1,
+            "min_avail_commit_mb": 28353.8,
+            "min_vram_free_mb": 2851.0,
+            "max_vram_used_mb": 5107.0,
+            "max_gpu_temp_c": 67.0,
+            "mean_gpu_temp_c": 67.0,
+            "max_gpu_power_w": 31.6,
+            "mean_gpu_power_w": 31.65,
+            "max_gpu_clock_mhz": 2640.0
+          }
+        },
+        {
+          "qid": "Q02_distractor_pair_b",
+          "ok": true,
+          "expected": [
+            "VX-4823",
+            "VX-4819"
+          ],
+          "answer": "P-05 对应密钥 VX-4823，P-13 对应密钥 VX-4819。",
+          "status": "ok",
+          "prompt_n": 6900,
+          "ttft_s": 0.483,
+          "decode_tps": 35.25,
+          "resource": {
+            "n_samples": 1,
+            "min_avail_phys_mb": 6167.8,
+            "min_avail_commit_mb": 28367.0,
+            "min_vram_free_mb": 2851.0,
+            "max_vram_used_mb": 5107.0,
+            "max_gpu_temp_c": 71.0,
+            "mean_gpu_temp_c": 71.0,
+            "max_gpu_power_w": 38.3,
+            "mean_gpu_power_w": 38.33,
+            "max_gpu_clock_mhz": 2640.0
+          }
+        },
+        {
+          "qid": "Q03_distractor_pair_c",
+          "ok": true,
+          "expected": [
+            "VX-4768"
+          ],
+          "answer": "VX-4768",
+          "status": "ok",
+          "prompt_n": 6894,
+          "ttft_s": 0.448,
+          "decode_tps": 33.33,
+          "resource": {}
+        },
+        {
+          "qid": "Q04_distractor_pair_d",
+          "ok": true,
+          "expected": [
+            "VX-4786"
+          ],
+          "answer": "VX-4786",
+          "status": "ok",
+          "prompt_n": 6894,
+          "ttft_s": 0.467,
+          "decode_tps": 34.92,
+          "resource": {}
+        },
+        {
+          "qid": "Q05_state_latest",
+          "ok": true,
+          "expected": [
+            "21"
+          ],
+          "answer": "21",
+          "status": "ok",
+          "prompt_n": 6903,
+          "ttft_s": 0.493,
+          "decode_tps": 30.7,
+          "resource": {
+            "n_samples": 1,
+            "min_avail_phys_mb": 6158.2,
+            "min_avail_commit_mb": 28344.3,
+            "min_vram_free_mb": 2837.0,
+            "max_vram_used_mb": 5121.0,
+            "max_gpu_temp_c": 68.0,
+            "mean_gpu_temp_c": 68.0,
+            "max_gpu_power_w": 32.4,
+            "mean_gpu_power_w": 32.38,
+            "max_gpu_clock_mhz": 2640.0
+          }
+        },
+        {
+          "qid": "Q06_state_control",
+          "ok": true,
+          "expected": [
+            "70"
+          ],
+          "answer": "70",
+          "status": "ok",
+          "prompt_n": 6895,
+          "ttft_s": 0.472,
+          "decode_tps": 30.31,
+          "resource": {}
+        },
+        {
+          "qid": "Q07_multihop_2",
+          "ok": true,
+          "expected": [
+            "服务站白"
+          ],
+          "answer": "服务站白",
+          "status": "ok",
+          "prompt_n": 6900,
+          "ttft_s": 0.444,
+          "decode_tps": 34.03,
+          "resource": {}
+        },
+        {
+          "qid": "Q08_multihop_3",
+          "ok": true,
+          "expected": [
+            "值班室红"
+          ],
+          "answer": "值班室红",
+          "status": "ok",
+          "prompt_n": 6903,
+          "ttft_s": 0.481,
+          "decode_tps": 34.46,
+          "resource": {
+            "n_samples": 1,
+            "min_avail_phys_mb": 6149.3,
+            "min_avail_commit_mb": 28344.3,
+            "min_vram_free_mb": 2837.0,
+            "max_vram_used_mb": 5121.0,
+            "max_gpu_temp_c": 71.0,
+            "mean_gpu_temp_c": 71.0,
+            "max_gpu_power_w": 30.9,
+            "mean_gpu_power_w": 30.87,
+            "max_gpu_clock_mhz": 2640.0
+          }
+        },
+        {
+          "qid": "Q09_paraphrase_a",
+          "ok": true,
+          "expected": [
+            "6341"
+          ],
+          "answer": "6341",
+          "status": "ok",
+          "prompt_n": 6909,
+          "ttft_s": 0.516,
+          "decode_tps": 32.35,
+          "resource": {
+            "n_samples": 1,
+            "min_avail_phys_mb": 6161.2,
+            "min_avail_commit_mb": 28343.6,
+            "min_vram_free_mb": 2837.0,
+            "max_vram_used_mb": 5121.0,
+            "max_gpu_temp_c": 68.0,
+            "mean_gpu_temp_c": 68.0,
+            "max_gpu_power_w": 32.5,
+            "mean_gpu_power_w": 32.45,
+            "max_gpu_clock_mhz": 2640.0
+          }
+        },
+        {
+          "qid": "Q10_paraphrase_b",
+          "ok": true,
+          "expected": [
+            "远木-540"
+          ],
+          "answer": "远木-540",
+          "status": "ok",
+          "prompt_n": 6903,
+          "ttft_s": 0.466,
+          "decode_tps": 35.88,
+          "resource": {}
+        }
+      ],
+      "prefill": {
+        "status": "ok",
+        "error": "",
+        "finish_reason": "length",
+        "prompt_n": 6871,
+        "predicted_n": 1,
+        "ttft_s": 33.46,
+        "total_s": 33.46,
+        "prompt_ms": 33452.324,
+        "prefill_tps": 205.4,
+        "decode_tps": 0,
+        "content_chars": 1,
+        "resource": {
+          "n_samples": 36,
+          "min_avail_phys_mb": 2588.5,
+          "min_avail_commit_mb": 28274.0,
+          "min_vram_free_mb": 2812.0,
+          "max_vram_used_mb": 5146.0,
+          "max_gpu_temp_c": 71.0,
+          "mean_gpu_temp_c": 66.0,
+          "max_gpu_power_w": 35.8,
+          "mean_gpu_power_w": 32.9,
+          "max_gpu_clock_mhz": 2640.0
+        }
+      },
+      "doc_prompt_n": 6871,
+      "save_s": 0.161,
+      "slot_file_bytes": 55518404,
+      "fact_offsets": {
+        "F00": {
+          "char": 351,
+          "est_token": 197
+        },
+        "F01": {
+          "char": 1234,
+          "est_token": 692
+        },
+        "F02": {
+          "char": 2021,
+          "est_token": 1134
+        },
+        "F03": {
+          "char": 2653,
+          "est_token": 1489
+        },
+        "F04": {
+          "char": 3458,
+          "est_token": 1940
+        },
+        "F05": {
+          "char": 4409,
+          "est_token": 2474
+        },
+        "F06": {
+          "char": 5342,
+          "est_token": 2998
+        },
+        "F07": {
+          "char": 6383,
+          "est_token": 3582
+        },
+        "F08": {
+          "char": 7186,
+          "est_token": 4032
+        },
+        "F09": {
+          "char": 7823,
+          "est_token": 4390
+        },
+        "F10": {
+          "char": 9091,
+          "est_token": 5101
+        },
+        "F11": {
+          "char": 10201,
+          "est_token": 5724
+        }
+      },
+      "first3_prompt_n": [
+        6900,
+        6900,
+        6894
+      ],
+      "passed": 10,
+      "total": 10
+    },
+    {
+      "mode": "P",
+      "depth": "64k",
+      "target": 60000,
+      "calibrated_prefill_tokens": 59958,
+      "slot_file": "doc_P_64k.bin",
+      "questions": [
+        {
+          "qid": "Q01_distractor_pair_a",
+          "ok": true,
+          "expected": [
+            "VX-4814",
+            "VX-4779"
+          ],
+          "answer": "P-03 对应密钥 VX-4814，P-14 对应密钥 VX-4779。",
+          "status": "ok",
+          "prompt_n": 59988,
+          "ttft_s": 0.529,
+          "decode_tps": 20.02,
+          "resource": {
+            "n_samples": 2,
+            "min_avail_phys_mb": 5805.3,
+            "min_avail_commit_mb": 28277.4,
+            "min_vram_free_mb": 2752.0,
+            "max_vram_used_mb": 5206.0,
+            "max_gpu_temp_c": 78.0,
+            "mean_gpu_temp_c": 72.5,
+            "max_gpu_power_w": 82.4,
+            "mean_gpu_power_w": 52.34,
+            "max_gpu_clock_mhz": 2640.0
+          }
+        },
+        {
+          "qid": "Q02_distractor_pair_b",
+          "ok": true,
+          "expected": [
+            "VX-4823",
+            "VX-4819"
+          ],
+          "answer": "P-05 对应密钥 VX-4823，P-13 对应密钥 VX-4819。",
+          "status": "ok",
+          "prompt_n": 59988,
+          "ttft_s": 0.524,
+          "decode_tps": 20.17,
+          "resource": {
+            "n_samples": 2,
+            "min_avail_phys_mb": 5845.8,
+            "min_avail_commit_mb": 28289.0,
+            "min_vram_free_mb": 2752.0,
+            "max_vram_used_mb": 5206.0,
+            "max_gpu_temp_c": 79.0,
+            "mean_gpu_temp_c": 74.5,
+            "max_gpu_power_w": 82.3,
+            "mean_gpu_power_w": 61.97,
+            "max_gpu_clock_mhz": 2625.0
+          }
+        },
+        {
+          "qid": "Q03_distractor_pair_c",
+          "ok": true,
+          "expected": [
+            "VX-4768"
+          ],
+          "answer": "VX-4768",
+          "status": "ok",
+          "prompt_n": 59982,
+          "ttft_s": 0.497,
+          "decode_tps": 19.55,
+          "resource": {
+            "n_samples": 1,
+            "min_avail_phys_mb": 5874.5,
+            "min_avail_commit_mb": 28287.2,
+            "min_vram_free_mb": 2752.0,
+            "max_vram_used_mb": 5206.0,
+            "max_gpu_temp_c": 71.0,
+            "mean_gpu_temp_c": 71.0,
+            "max_gpu_power_w": 36.0,
+            "mean_gpu_power_w": 36.05,
+            "max_gpu_clock_mhz": 2625.0
+          }
+        },
+        {
+          "qid": "Q04_distractor_pair_d",
+          "ok": true,
+          "expected": [
+            "VX-4786"
+          ],
+          "answer": "VX-4786",
+          "status": "ok",
+          "prompt_n": 59982,
+          "ttft_s": 0.515,
+          "decode_tps": 20.04,
+          "resource": {}
+        },
+        {
+          "qid": "Q05_state_latest",
+          "ok": true,
+          "expected": [
+            "21"
+          ],
+          "answer": "21",
+          "status": "ok",
+          "prompt_n": 59991,
+          "ttft_s": 0.527,
+          "decode_tps": 18.83,
+          "resource": {
+            "n_samples": 1,
+            "min_avail_phys_mb": 5900.5,
+            "min_avail_commit_mb": 28285.9,
+            "min_vram_free_mb": 2752.0,
+            "max_vram_used_mb": 5206.0,
+            "max_gpu_temp_c": 70.0,
+            "mean_gpu_temp_c": 70.0,
+            "max_gpu_power_w": 45.6,
+            "mean_gpu_power_w": 45.62,
+            "max_gpu_clock_mhz": 2625.0
+          }
+        },
+        {
+          "qid": "Q06_state_control",
+          "ok": true,
+          "expected": [
+            "70"
+          ],
+          "answer": "70",
+          "status": "ok",
+          "prompt_n": 59983,
+          "ttft_s": 0.502,
+          "decode_tps": 18.91,
+          "resource": {
+            "n_samples": 1,
+            "min_avail_phys_mb": 5902.3,
+            "min_avail_commit_mb": 28284.9,
+            "min_vram_free_mb": 2752.0,
+            "max_vram_used_mb": 5206.0,
+            "max_gpu_temp_c": 72.0,
+            "mean_gpu_temp_c": 72.0,
+            "max_gpu_power_w": 23.3,
+            "mean_gpu_power_w": 23.28,
+            "max_gpu_clock_mhz": 2625.0
+          }
+        },
+        {
+          "qid": "Q07_multihop_2",
+          "ok": true,
+          "expected": [
+            "服务站白"
+          ],
+          "answer": "服务站白",
+          "status": "ok",
+          "prompt_n": 59988,
+          "ttft_s": 0.505,
+          "decode_tps": 19.58,
+          "resource": {}
+        },
+        {
+          "qid": "Q08_multihop_3",
+          "ok": false,
+          "expected": [
+            "值班室红"
+          ],
+          "answer": "服务站白",
+          "status": "ok",
+          "prompt_n": 59991,
+          "ttft_s": 0.516,
+          "decode_tps": 19.5,
+          "resource": {}
+        },
+        {
+          "qid": "Q09_paraphrase_a",
+          "ok": true,
+          "expected": [
+            "6341"
+          ],
+          "answer": "6341",
+          "status": "ok",
+          "prompt_n": 59997,
+          "ttft_s": 0.545,
+          "decode_tps": 19.42,
+          "resource": {
+            "n_samples": 1,
+            "min_avail_phys_mb": 5937.2,
+            "min_avail_commit_mb": 28283.1,
+            "min_vram_free_mb": 2752.0,
+            "max_vram_used_mb": 5206.0,
+            "max_gpu_temp_c": 70.0,
+            "mean_gpu_temp_c": 70.0,
+            "max_gpu_power_w": 60.2,
+            "mean_gpu_power_w": 60.24,
+            "max_gpu_clock_mhz": 2640.0
+          }
+        },
+        {
+          "qid": "Q10_paraphrase_b",
+          "ok": true,
+          "expected": [
+            "远木-540"
+          ],
+          "answer": "远木-540",
+          "status": "ok",
+          "prompt_n": 59991,
+          "ttft_s": 0.515,
+          "decode_tps": 19.78,
+          "resource": {
+            "n_samples": 1,
+            "min_avail_phys_mb": 5956.4,
+            "min_avail_commit_mb": 28289.4,
+            "min_vram_free_mb": 2752.0,
+            "max_vram_used_mb": 5206.0,
+            "max_gpu_temp_c": 67.0,
+            "mean_gpu_temp_c": 67.0,
+            "max_gpu_power_w": 24.1,
+            "mean_gpu_power_w": 24.05,
+            "max_gpu_clock_mhz": 2625.0
+          }
+        }
+      ],
+      "prefill": {
+        "status": "ok",
+        "error": "",
+        "finish_reason": "length",
+        "prompt_n": 59959,
+        "predicted_n": 1,
+        "ttft_s": 265.852,
+        "total_s": 265.853,
+        "prompt_ms": 265756.465,
+        "prefill_tps": 224.74,
+        "decode_tps": 0,
+        "content_chars": 2,
+        "resource": {
+          "n_samples": 298,
+          "min_avail_phys_mb": 6059.6,
+          "min_avail_commit_mb": 28140.5,
+          "min_vram_free_mb": 2745.0,
+          "max_vram_used_mb": 5213.0,
+          "max_gpu_temp_c": 79.0,
+          "mean_gpu_temp_c": 70.15,
+          "max_gpu_power_w": 111.0,
+          "mean_gpu_power_w": 41.81,
+          "max_gpu_clock_mhz": 2640.0
+        }
+      },
+      "doc_prompt_n": 59959,
+      "save_s": 1.093,
+      "slot_file_bytes": 484469444,
+      "fact_offsets": {
+        "F00": {
+          "char": 3248,
+          "est_token": 1795
+        },
+        "F01": {
+          "char": 10833,
+          "est_token": 5985
+        },
+        "F02": {
+          "char": 17407,
+          "est_token": 9617
+        },
+        "F03": {
+          "char": 23824,
+          "est_token": 13163
+        },
+        "F04": {
+          "char": 30411,
+          "est_token": 16802
+        },
+        "F05": {
+          "char": 38984,
+          "est_token": 21539
+        },
+        "F06": {
+          "char": 47687,
+          "est_token": 26347
+        },
+        "F07": {
+          "char": 56502,
+          "est_token": 31218
+        },
+        "F08": {
+          "char": 62936,
+          "est_token": 34772
+        },
+        "F09": {
+          "char": 69516,
+          "est_token": 38408
+        },
+        "F10": {
+          "char": 80234,
+          "est_token": 44330
+        },
+        "F11": {
+          "char": 90021,
+          "est_token": 49737
+        }
+      },
+      "first3_prompt_n": [
+        59988,
+        59988,
+        59982
+      ],
+      "passed": 9,
+      "total": 10
+    },
+    {
+      "mode": "F",
+      "depth": "8k",
+      "target": 7000,
+      "calibrated_prefill_tokens": 6870,
+      "slot_file": "doc_F_8k.bin",
+      "questions": [
+        {
+          "qid": "Q01_distractor_pair_a",
+          "ok": true,
+          "expected": [
+            "VX-4814",
+            "VX-4779"
+          ],
+          "answer": "P-03 对应密钥 VX-4814，P-14 对应密钥 VX-4779。",
+          "status": "ok",
+          "prompt_n": 6900,
+          "ttft_s": 0.417,
+          "decode_tps": 38.35,
+          "resource": {
+            "n_samples": 1,
+            "min_avail_phys_mb": 5646.1,
+            "min_avail_commit_mb": 27875.7,
+            "min_vram_free_mb": 2752.0,
+            "max_vram_used_mb": 5206.0,
+            "max_gpu_temp_c": 67.0,
+            "mean_gpu_temp_c": 67.0,
+            "max_gpu_power_w": 31.1,
+            "mean_gpu_power_w": 31.1,
+            "max_gpu_clock_mhz": 2640.0
+          }
+        },
+        {
+          "qid": "Q02_distractor_pair_b",
+          "ok": true,
+          "expected": [
+            "VX-4823",
+            "VX-4819"
+          ],
+          "answer": "P-05 对应密钥 VX-4823，P-13 对应密钥 VX-4819。",
+          "status": "ok",
+          "prompt_n": 6900,
+          "ttft_s": 0.425,
+          "decode_tps": 38.25,
+          "resource": {
+            "n_samples": 1,
+            "min_avail_phys_mb": 5655.0,
+            "min_avail_commit_mb": 27886.3,
+            "min_vram_free_mb": 2752.0,
+            "max_vram_used_mb": 5206.0,
+            "max_gpu_temp_c": 70.0,
+            "mean_gpu_temp_c": 70.0,
+            "max_gpu_power_w": 45.7,
+            "mean_gpu_power_w": 45.67,
+            "max_gpu_clock_mhz": 2640.0
+          }
+        },
+        {
+          "qid": "Q03_distractor_pair_c",
+          "ok": true,
+          "expected": [
+            "VX-4768"
+          ],
+          "answer": "VX-4768",
+          "status": "ok",
+          "prompt_n": 6894,
+          "ttft_s": 0.416,
+          "decode_tps": 37.3,
+          "resource": {}
+        },
+        {
+          "qid": "Q04_distractor_pair_d",
+          "ok": true,
+          "expected": [
+            "VX-4786"
+          ],
+          "answer": "VX-4786",
+          "status": "ok",
+          "prompt_n": 6894,
+          "ttft_s": 0.401,
+          "decode_tps": 38.76,
+          "resource": {}
+        },
+        {
+          "qid": "Q05_state_latest",
+          "ok": true,
+          "expected": [
+            "21"
+          ],
+          "answer": "21",
+          "status": "ok",
+          "prompt_n": 6903,
+          "ttft_s": 0.447,
+          "decode_tps": 33.74,
+          "resource": {
+            "n_samples": 1,
+            "min_avail_phys_mb": 5659.4,
+            "min_avail_commit_mb": 27889.8,
+            "min_vram_free_mb": 2752.0,
+            "max_vram_used_mb": 5206.0,
+            "max_gpu_temp_c": 70.0,
+            "mean_gpu_temp_c": 70.0,
+            "max_gpu_power_w": 47.9,
+            "mean_gpu_power_w": 47.88,
+            "max_gpu_clock_mhz": 2640.0
+          }
+        },
+        {
+          "qid": "Q06_state_control",
+          "ok": true,
+          "expected": [
+            "70"
+          ],
+          "answer": "70",
+          "status": "ok",
+          "prompt_n": 6895,
+          "ttft_s": 0.412,
+          "decode_tps": 35.22,
+          "resource": {}
+        },
+        {
+          "qid": "Q07_multihop_2",
+          "ok": true,
+          "expected": [
+            "服务站白"
+          ],
+          "answer": "服务站白",
+          "status": "ok",
+          "prompt_n": 6900,
+          "ttft_s": 0.418,
+          "decode_tps": 36.48,
+          "resource": {
+            "n_samples": 1,
+            "min_avail_phys_mb": 5667.2,
+            "min_avail_commit_mb": 27885.3,
+            "min_vram_free_mb": 2752.0,
+            "max_vram_used_mb": 5206.0,
+            "max_gpu_temp_c": 67.0,
+            "mean_gpu_temp_c": 67.0,
+            "max_gpu_power_w": 29.4,
+            "mean_gpu_power_w": 29.42,
+            "max_gpu_clock_mhz": 2640.0
+          }
+        },
+        {
+          "qid": "Q08_multihop_3",
+          "ok": true,
+          "expected": [
+            "值班室红"
+          ],
+          "answer": "值班室红",
+          "status": "ok",
+          "prompt_n": 6903,
+          "ttft_s": 0.422,
+          "decode_tps": 36.55,
+          "resource": {}
+        },
+        {
+          "qid": "Q09_paraphrase_a",
+          "ok": true,
+          "expected": [
+            "6341"
+          ],
+          "answer": "6341",
+          "status": "ok",
+          "prompt_n": 6909,
+          "ttft_s": 0.465,
+          "decode_tps": 37.14,
+          "resource": {}
+        },
+        {
+          "qid": "Q10_paraphrase_b",
+          "ok": true,
+          "expected": [
+            "远木-540"
+          ],
+          "answer": "远木-540",
+          "status": "ok",
+          "prompt_n": 6903,
+          "ttft_s": 0.434,
+          "decode_tps": 37.97,
+          "resource": {
+            "n_samples": 1,
+            "min_avail_phys_mb": 5657.3,
+            "min_avail_commit_mb": 27887.3,
+            "min_vram_free_mb": 2752.0,
+            "max_vram_used_mb": 5206.0,
+            "max_gpu_temp_c": 68.0,
+            "mean_gpu_temp_c": 68.0,
+            "max_gpu_power_w": 32.2,
+            "mean_gpu_power_w": 32.16,
+            "max_gpu_clock_mhz": 2640.0
+          }
+        }
+      ],
+      "prefill": {
+        "status": "ok",
+        "error": "",
+        "finish_reason": "length",
+        "prompt_n": 6871,
+        "predicted_n": 1,
+        "ttft_s": 27.553,
+        "total_s": 27.553,
+        "prompt_ms": 27380.097,
+        "prefill_tps": 248.54,
+        "decode_tps": 0,
+        "content_chars": 1,
+        "resource": {
+          "n_samples": 31,
+          "min_avail_phys_mb": 5557.9,
+          "min_avail_commit_mb": 27876.7,
+          "min_vram_free_mb": 2752.0,
+          "max_vram_used_mb": 5206.0,
+          "max_gpu_temp_c": 73.0,
+          "mean_gpu_temp_c": 68.45,
+          "max_gpu_power_w": 48.7,
+          "mean_gpu_power_w": 33.51,
+          "max_gpu_clock_mhz": 2640.0
+        }
+      },
+      "doc_prompt_n": 6871,
+      "save_s": 0.153,
+      "slot_file_bytes": 55518404,
+      "fact_offsets": {
+        "F00": {
+          "char": 53,
+          "est_token": 30
+        },
+        "F01": {
+          "char": 177,
+          "est_token": 99
+        },
+        "F02": {
+          "char": 202,
+          "est_token": 113
+        },
+        "F03": {
+          "char": 222,
+          "est_token": 125
+        },
+        "F04": {
+          "char": 263,
+          "est_token": 148
+        },
+        "F05": {
+          "char": 300,
+          "est_token": 168
+        },
+        "F06": {
+          "char": 325,
+          "est_token": 182
+        },
+        "F07": {
+          "char": 450,
+          "est_token": 253
+        },
+        "F08": {
+          "char": 488,
+          "est_token": 274
+        },
+        "F09": {
+          "char": 515,
+          "est_token": 289
+        },
+        "F10": {
+          "char": 572,
+          "est_token": 321
+        },
+        "F11": {
+          "char": 612,
+          "est_token": 343
+        }
+      },
+      "first3_prompt_n": [
+        6900,
+        6900,
+        6894
+      ],
+      "passed": 10,
+      "total": 10
+    },
+    {
+      "mode": "F",
+      "depth": "64k",
+      "target": 60000,
+      "calibrated_prefill_tokens": 59958,
+      "slot_file": "doc_F_64k.bin",
+      "questions": [
+        {
+          "qid": "Q01_distractor_pair_a",
+          "ok": true,
+          "expected": [
+            "VX-4814",
+            "VX-4779"
+          ],
+          "answer": "P-03 对应密钥 VX-4814，P-14 对应密钥 VX-4779。",
+          "status": "ok",
+          "prompt_n": 59988,
+          "ttft_s": 0.499,
+          "decode_tps": 19.97,
+          "resource": {
+            "n_samples": 2,
+            "min_avail_phys_mb": 5483.2,
+            "min_avail_commit_mb": 27940.1,
+            "min_vram_free_mb": 2806.0,
+            "max_vram_used_mb": 5152.0,
+            "max_gpu_temp_c": 80.0,
+            "mean_gpu_temp_c": 73.5,
+            "max_gpu_power_w": 78.1,
+            "mean_gpu_power_w": 49.81,
+            "max_gpu_clock_mhz": 2640.0
+          }
+        },
+        {
+          "qid": "Q02_distractor_pair_b",
+          "ok": true,
+          "expected": [
+            "VX-4823",
+            "VX-4819"
+          ],
+          "answer": "P-05 对应密钥 VX-4823，P-13 对应密钥 VX-4819。",
+          "status": "ok",
+          "prompt_n": 59988,
+          "ttft_s": 0.49,
+          "decode_tps": 20.16,
+          "resource": {
+            "n_samples": 1,
+            "min_avail_phys_mb": 5528.2,
+            "min_avail_commit_mb": 27949.1,
+            "min_vram_free_mb": 2806.0,
+            "max_vram_used_mb": 5152.0,
+            "max_gpu_temp_c": 77.0,
+            "mean_gpu_temp_c": 77.0,
+            "max_gpu_power_w": 78.6,
+            "mean_gpu_power_w": 78.56,
+            "max_gpu_clock_mhz": 2625.0
+          }
+        },
+        {
+          "qid": "Q03_distractor_pair_c",
+          "ok": true,
+          "expected": [
+            "VX-4768"
+          ],
+          "answer": "P-12 对应密钥 VX-4768。",
+          "status": "ok",
+          "prompt_n": 59982,
+          "ttft_s": 0.506,
+          "decode_tps": 19.91,
+          "resource": {
+            "n_samples": 1,
+            "min_avail_phys_mb": 5542.6,
+            "min_avail_commit_mb": 27942.4,
+            "min_vram_free_mb": 2806.0,
+            "max_vram_used_mb": 5152.0,
+            "max_gpu_temp_c": 69.0,
+            "mean_gpu_temp_c": 69.0,
+            "max_gpu_power_w": 25.0,
+            "mean_gpu_power_w": 24.98,
+            "max_gpu_clock_mhz": 2625.0
+          }
+        },
+        {
+          "qid": "Q04_distractor_pair_d",
+          "ok": true,
+          "expected": [
+            "VX-4786"
+          ],
+          "answer": "VX-4786",
+          "status": "ok",
+          "prompt_n": 59982,
+          "ttft_s": 0.486,
+          "decode_tps": 19.78,
+          "resource": {
+            "n_samples": 1,
+            "min_avail_phys_mb": 5561.3,
+            "min_avail_commit_mb": 27943.4,
+            "min_vram_free_mb": 2806.0,
+            "max_vram_used_mb": 5152.0,
+            "max_gpu_temp_c": 70.0,
+            "mean_gpu_temp_c": 70.0,
+            "max_gpu_power_w": 33.2,
+            "mean_gpu_power_w": 33.18,
+            "max_gpu_clock_mhz": 2625.0
+          }
+        },
+        {
+          "qid": "Q05_state_latest",
+          "ok": true,
+          "expected": [
+            "21"
+          ],
+          "answer": "21",
+          "status": "ok",
+          "prompt_n": 59991,
+          "ttft_s": 0.53,
+          "decode_tps": 19.28,
+          "resource": {
+            "n_samples": 1,
+            "min_avail_phys_mb": 5573.3,
+            "min_avail_commit_mb": 27948.5,
+            "min_vram_free_mb": 2806.0,
+            "max_vram_used_mb": 5152.0,
+            "max_gpu_temp_c": 70.0,
+            "mean_gpu_temp_c": 70.0,
+            "max_gpu_power_w": 60.2,
+            "mean_gpu_power_w": 60.25,
+            "max_gpu_clock_mhz": 2625.0
+          }
+        },
+        {
+          "qid": "Q06_state_control",
+          "ok": true,
+          "expected": [
+            "70"
+          ],
+          "answer": "70",
+          "status": "ok",
+          "prompt_n": 59983,
+          "ttft_s": 0.496,
+          "decode_tps": 18.48,
+          "resource": {
+            "n_samples": 1,
+            "min_avail_phys_mb": 5587.7,
+            "min_avail_commit_mb": 27949.8,
+            "min_vram_free_mb": 2806.0,
+            "max_vram_used_mb": 5152.0,
+            "max_gpu_temp_c": 67.0,
+            "mean_gpu_temp_c": 67.0,
+            "max_gpu_power_w": 24.0,
+            "mean_gpu_power_w": 24.01,
+            "max_gpu_clock_mhz": 2640.0
+          }
+        },
+        {
+          "qid": "Q07_multihop_2",
+          "ok": true,
+          "expected": [
+            "服务站白"
+          ],
+          "answer": "服务站白",
+          "status": "ok",
+          "prompt_n": 59988,
+          "ttft_s": 0.493,
+          "decode_tps": 19.65,
+          "resource": {}
+        },
+        {
+          "qid": "Q08_multihop_3",
+          "ok": true,
+          "expected": [
+            "值班室红"
+          ],
+          "answer": "值班室红",
+          "status": "ok",
+          "prompt_n": 59991,
+          "ttft_s": 0.514,
+          "decode_tps": 19.46,
+          "resource": {
+            "n_samples": 1,
+            "min_avail_phys_mb": 5614.6,
+            "min_avail_commit_mb": 27951.6,
+            "min_vram_free_mb": 2806.0,
+            "max_vram_used_mb": 5152.0,
+            "max_gpu_temp_c": 69.0,
+            "mean_gpu_temp_c": 69.0,
+            "max_gpu_power_w": 34.1,
+            "mean_gpu_power_w": 34.1,
+            "max_gpu_clock_mhz": 2640.0
+          }
+        },
+        {
+          "qid": "Q09_paraphrase_a",
+          "ok": true,
+          "expected": [
+            "6341"
+          ],
+          "answer": "6341",
+          "status": "ok",
+          "prompt_n": 59997,
+          "ttft_s": 0.54,
+          "decode_tps": 19.76,
+          "resource": {
+            "n_samples": 1,
+            "min_avail_phys_mb": 5613.6,
+            "min_avail_commit_mb": 27951.9,
+            "min_vram_free_mb": 2806.0,
+            "max_vram_used_mb": 5152.0,
+            "max_gpu_temp_c": 70.0,
+            "mean_gpu_temp_c": 70.0,
+            "max_gpu_power_w": 50.8,
+            "mean_gpu_power_w": 50.82,
+            "max_gpu_clock_mhz": 2625.0
+          }
+        },
+        {
+          "qid": "Q10_paraphrase_b",
+          "ok": true,
+          "expected": [
+            "远木-540"
+          ],
+          "answer": "远木-540",
+          "status": "ok",
+          "prompt_n": 59991,
+          "ttft_s": 0.53,
+          "decode_tps": 19.84,
+          "resource": {}
+        }
+      ],
+      "prefill": {
+        "status": "ok",
+        "error": "",
+        "finish_reason": "length",
+        "prompt_n": 59959,
+        "predicted_n": 1,
+        "ttft_s": 239.518,
+        "total_s": 239.519,
+        "prompt_ms": 239454.412,
+        "prefill_tps": 221.79,
+        "decode_tps": 0,
+        "content_chars": 2,
+        "resource": {
+          "n_samples": 269,
+          "min_avail_phys_mb": 5667.6,
+          "min_avail_commit_mb": 27702.8,
+          "min_vram_free_mb": 2608.0,
+          "max_vram_used_mb": 5350.0,
+          "max_gpu_temp_c": 80.0,
+          "mean_gpu_temp_c": 70.19,
+          "max_gpu_power_w": 105.0,
+          "mean_gpu_power_w": 42.72,
+          "max_gpu_clock_mhz": 2640.0
+        }
+      },
+      "doc_prompt_n": 59959,
+      "save_s": 1.077,
+      "slot_file_bytes": 484469444,
+      "fact_offsets": {
+        "F00": {
+          "char": 53,
+          "est_token": 29
+        },
+        "F01": {
+          "char": 177,
+          "est_token": 98
+        },
+        "F02": {
+          "char": 202,
+          "est_token": 112
+        },
+        "F03": {
+          "char": 222,
+          "est_token": 123
+        },
+        "F04": {
+          "char": 263,
+          "est_token": 145
+        },
+        "F05": {
+          "char": 300,
+          "est_token": 166
+        },
+        "F06": {
+          "char": 325,
+          "est_token": 180
+        },
+        "F07": {
+          "char": 450,
+          "est_token": 249
+        },
+        "F08": {
+          "char": 488,
+          "est_token": 270
+        },
+        "F09": {
+          "char": 515,
+          "est_token": 285
+        },
+        "F10": {
+          "char": 572,
+          "est_token": 316
+        },
+        "F11": {
+          "char": 612,
+          "est_token": 338
+        }
+      },
+      "first3_prompt_n": [
+        59988,
+        59988,
+        59982
+      ],
+      "passed": 10,
+      "total": 10
+    }
+  ],
+  "abort_stage": null,
+  "ready_s": 2.61,
+  "cooldown_before_start_s": 0.1,
+  "startup_vram_free_mb": 2866.0,
+  "status": "ok",
+  "final_resource_peak": {
+    "n_samples": 691,
+    "min_avail_phys_mb": 2588.5,
+    "min_avail_commit_mb": 27702.8,
+    "min_vram_free_mb": 2608.0,
+    "max_vram_used_mb": 5350.0,
+    "max_gpu_temp_c": 80.0,
+    "mean_gpu_temp_c": 69.83,
+    "max_gpu_power_w": 111.0,
+    "mean_gpu_power_w": 41.17,
+    "max_gpu_clock_mhz": 2640.0
+  },
+  "abort_reason": null,
+  "finished_at": "2026-12-27T02:44:10+0800"
+}

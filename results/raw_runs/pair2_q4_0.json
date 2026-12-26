@@ -1,0 +1,81 @@
+{
+  "pair": 2,
+  "kv": "q4_0",
+  "args": [
+    "-ngl",
+    "99",
+    "-fa",
+    "on",
+    "-ot",
+    "blk\\.(14|15|16|17|18|19|20|21|22|23|24|25|26|27)\\.ffn_.*_exps=CPU",
+    "-t",
+    "12",
+    "-tb",
+    "8",
+    "-b",
+    "512",
+    "-ub",
+    "128",
+    "-cram",
+    "512",
+    "-ctk",
+    "q4_0",
+    "-ctv",
+    "q4_0"
+  ],
+  "main": {
+    "status": "ok",
+    "prompt_n": 47933,
+    "pred_n": 71,
+    "finish": "stop",
+    "ttft_s": 197.841,
+    "prompt_ms": 197782.812,
+    "prefill_tps": 242.35,
+    "decode_tps": 20.77,
+    "min_vram_free_mb": 1946.0,
+    "min_ram_free_mb": 1048.1,
+    "max_temp_c": 80.0,
+    "needle_scores": {
+      "needle_hits": 8,
+      "pair_hits": 8,
+      "ordered_8_ok": true,
+      "pair_lines": 8,
+      "format_unique_line_ratio": 1.0
+    }
+  },
+  "dec_probe_1": {
+    "status": "ok",
+    "prompt_n": 48041,
+    "pred_n": 256,
+    "finish": "length",
+    "ttft_s": 0.648,
+    "prompt_ms": 536.706,
+    "prefill_tps": 165.83,
+    "decode_tps": 21.95,
+    "min_vram_free_mb": 1968.0,
+    "min_ram_free_mb": 5099.2,
+    "max_temp_c": 83.0
+  },
+  "dec_probe_2": {
+    "status": "ok",
+    "prompt_n": 48039,
+    "pred_n": 256,
+    "finish": "length",
+    "ttft_s": 0.275,
+    "prompt_ms": 211.791,
+    "prefill_tps": 141.65,
+    "decode_tps": 21.92,
+    "min_vram_free_mb": 1964.0,
+    "min_ram_free_mb": 5086.0,
+    "max_temp_c": 84.0
+  },
+  "steady_decode_median_tps": 21.94,
+  "final_peak": {
+    "min_avail_phys_mb": 1048.1,
+    "min_avail_commit_mb": 20307.0,
+    "min_vram_free_mb": 1946.0,
+    "max_vram_used_mb": 6012.0,
+    "max_gpu_temp_c": 84.0
+  },
+  "abort_reason": null
+}

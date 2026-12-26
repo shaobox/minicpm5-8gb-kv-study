@@ -1,0 +1,206 @@
+{
+  "tag": "win_32k",
+  "ctx": 32768,
+  "target": 30000,
+  "args": [
+    "-ngl",
+    "99",
+    "-fa",
+    "on",
+    "-ot",
+    "blk\\.(11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27)\\.ffn_.*_exps=CPU",
+    "-ctk",
+    "f16",
+    "-ctv",
+    "f16",
+    "-t",
+    "12",
+    "-tb",
+    "8",
+    "-b",
+    "512",
+    "-ub",
+    "128",
+    "-cram",
+    "512"
+  ],
+  "questions": [
+    {
+      "qid": "Q01_distractor_pair_a",
+      "ok": true,
+      "expected": [
+        "VX-4127",
+        "VX-4196"
+      ],
+      "matched": [
+        "VX-4127",
+        "VX-4196"
+      ],
+      "answer": "P-03 对应密钥 VX-4127，P-14 对应密钥 VX-4196。",
+      "status": "ok",
+      "ttft_s": 0.615,
+      "decode_tps": 33.71,
+      "prompt_n": 30101
+    },
+    {
+      "qid": "Q02_distractor_pair_b",
+      "ok": true,
+      "expected": [
+        "VX-4119",
+        "VX-4178"
+      ],
+      "matched": [
+        "VX-4119",
+        "VX-4178"
+      ],
+      "answer": "P-05 对应密钥 VX-4119，P-13 对应密钥 VX-4178。",
+      "status": "ok",
+      "ttft_s": 0.527,
+      "decode_tps": 34.61,
+      "prompt_n": 30164
+    },
+    {
+      "qid": "Q03_distractor_pair_c",
+      "ok": true,
+      "expected": [
+        "VX-4163"
+      ],
+      "matched": [
+        "VX-4163"
+      ],
+      "answer": "VX-4163",
+      "status": "ok",
+      "ttft_s": 0.525,
+      "decode_tps": 32.46,
+      "prompt_n": 30221
+    },
+    {
+      "qid": "Q04_distractor_pair_d",
+      "ok": false,
+      "expected": [
+        "VX-4103"
+      ],
+      "matched": [],
+      "answer": "VX-4127",
+      "status": "ok",
+      "ttft_s": 0.542,
+      "decode_tps": 34.0,
+      "prompt_n": 30259
+    },
+    {
+      "qid": "Q05_state_latest",
+      "ok": true,
+      "expected": [
+        "52"
+      ],
+      "matched": [
+        "52"
+      ],
+      "answer": "52",
+      "status": "ok",
+      "ttft_s": 0.568,
+      "decode_tps": 32.47,
+      "prompt_n": 30306
+    },
+    {
+      "qid": "Q06_state_control",
+      "ok": true,
+      "expected": [
+        "45"
+      ],
+      "matched": [
+        "45"
+      ],
+      "answer": "45",
+      "status": "ok",
+      "ttft_s": 0.538,
+      "decode_tps": 32.2,
+      "prompt_n": 30342
+    },
+    {
+      "qid": "Q07_multihop_2",
+      "ok": true,
+      "expected": [
+        "服务站白"
+      ],
+      "matched": [
+        "服务站白"
+      ],
+      "answer": "服务站白",
+      "status": "ok",
+      "ttft_s": 0.554,
+      "decode_tps": 34.6,
+      "prompt_n": 30383
+    },
+    {
+      "qid": "Q08_multihop_3",
+      "ok": true,
+      "expected": [
+        "值班室蓝"
+      ],
+      "matched": [
+        "值班室蓝"
+      ],
+      "answer": "值班室蓝",
+      "status": "ok",
+      "ttft_s": 0.527,
+      "decode_tps": 32.25,
+      "prompt_n": 30429
+    },
+    {
+      "qid": "Q09_paraphrase_a",
+      "ok": true,
+      "expected": [
+        "8042"
+      ],
+      "matched": [
+        "8042"
+      ],
+      "answer": "8042",
+      "status": "ok",
+      "ttft_s": 0.553,
+      "decode_tps": 32.24,
+      "prompt_n": 30481
+    },
+    {
+      "qid": "Q10_paraphrase_b",
+      "ok": true,
+      "expected": [
+        "远木-772"
+      ],
+      "matched": [
+        "远木-772"
+      ],
+      "answer": "远木-772",
+      "status": "ok",
+      "ttft_s": 0.556,
+      "decode_tps": 35.55,
+      "prompt_n": 30526
+    }
+  ],
+  "initial_prefill": {
+    "status": "ok",
+    "prompt_n": 29965,
+    "pred_n": 96,
+    "finish": "length",
+    "ttft_s": 144.79,
+    "prompt_ms": 144757.351,
+    "prefill_tps": 207.0,
+    "decode_tps": 32.91,
+    "min_vram_free_mb": 2417.0,
+    "min_ram_free_mb": 1043.2,
+    "max_temp_c": 75.0
+  },
+  "passed": 9,
+  "total_asked": 10,
+  "median_qa_decode_tps": 33.09,
+  "final_turn_prompt_n": 30526,
+  "final_peak": {
+    "min_avail_phys_mb": 1043.2,
+    "min_avail_commit_mb": 20844.4,
+    "min_vram_free_mb": 2417.0,
+    "max_vram_used_mb": 5541.0,
+    "max_gpu_temp_c": 75.0
+  },
+  "abort_reason": null
+}

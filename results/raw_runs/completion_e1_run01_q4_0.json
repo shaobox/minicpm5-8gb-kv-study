@@ -1,0 +1,164 @@
+{
+  "tag": "run01_q4_0",
+  "ctx": 98304,
+  "e_gpu": 10,
+  "kv": "q4_0",
+  "fa": "on",
+  "args": [
+    "-ngl",
+    "99",
+    "-fa",
+    "on",
+    "-ot",
+    "blk\\.(11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27)\\.ffn_.*_exps=CPU",
+    "-t",
+    "12",
+    "-tb",
+    "8",
+    "-b",
+    "512",
+    "-ub",
+    "128",
+    "-cram",
+    "512",
+    "-ctk",
+    "q4_0",
+    "-ctv",
+    "q4_0"
+  ],
+  "safety_thresholds": {
+    "min_avail_phys_mb": 300,
+    "min_avail_commit_mb": 2048,
+    "min_vram_free_mb": 250,
+    "max_gpu_temp_c_sustained": 86,
+    "sustained_hot_consecutive_samples": 3,
+    "max_gpu_temp_c_instant": 93,
+    "cooldown_before_start_c": 62
+  },
+  "started_at": "2026-12-27T01:39:02+0800",
+  "abort_stage": "decode_probe_2",
+  "runs": {
+    "main": {
+      "status": "ok",
+      "error": "",
+      "finish_reason": "stop",
+      "prompt_n": 96989,
+      "predicted_n": 71,
+      "ttft_s": 493.851,
+      "total_s": 498.581,
+      "prompt_ms": 493747.35,
+      "prefill_tps": 196.43,
+      "decode_tps": 14.76,
+      "content_chars": 116,
+      "scores": {
+        "needle_hits": 8,
+        "pair_hits": 8,
+        "ordered_8_ok": true,
+        "pair_lines": 8,
+        "format_unique_line_ratio": 1.0
+      },
+      "resource": {
+        "n_samples": 554,
+        "min_avail_phys_mb": 2792.6,
+        "min_avail_commit_mb": 27434.6,
+        "min_vram_free_mb": 2371.0,
+        "max_vram_used_mb": 5587.0,
+        "max_gpu_temp_c": 87.0,
+        "mean_gpu_temp_c": 71.24,
+        "max_gpu_power_w": 105.9,
+        "mean_gpu_power_w": 44.32,
+        "max_gpu_clock_mhz": 2640.0
+      },
+      "content": "K1=EMBER-2143\nK2=COBALT-5821\nK3=MAPLE-7364\nK4=QUARTZ-4198\nK5=CINDER-9052\nK6=HARBOR-2675\nK7=LUMEN-6483\nK8=ZENITH-3916"
+    },
+    "dec_probe_1": {
+      "status": "ok",
+      "error": "",
+      "finish_reason": "length",
+      "prompt_n": 97097,
+      "predicted_n": 256,
+      "ttft_s": 0.775,
+      "total_s": 18.124,
+      "prompt_ms": 670.79,
+      "prefill_tps": 132.68,
+      "decode_tps": 14.7,
+      "content_chars": 430,
+      "resource": {
+        "n_samples": 20,
+        "min_avail_phys_mb": 6110.6,
+        "min_avail_commit_mb": 28006.1,
+        "min_vram_free_mb": 2511.0,
+        "max_vram_used_mb": 5447.0,
+        "max_gpu_temp_c": 87.0,
+        "mean_gpu_temp_c": 85.05,
+        "max_gpu_power_w": 105.3,
+        "mean_gpu_power_w": 87.49,
+        "max_gpu_clock_mhz": 2625.0
+      }
+    },
+    "dec_probe_2": {
+      "status": "hardware_abort",
+      "error": "ConnectionResetError: [WinError 10054] 远程主机强迫关闭了一个现有的连接。",
+      "finish_reason": null,
+      "prompt_n": null,
+      "predicted_n": null,
+      "ttft_s": 0.376,
+      "total_s": 3.39,
+      "prompt_ms": null,
+      "prefill_tps": 0,
+      "decode_tps": 0,
+      "content_chars": 67,
+      "resource": {
+        "n_samples": 4,
+        "min_avail_phys_mb": 6107.6,
+        "min_avail_commit_mb": 28017.0,
+        "min_vram_free_mb": 2511.0,
+        "max_vram_used_mb": 5447.0,
+        "max_gpu_temp_c": 87.0,
+        "mean_gpu_temp_c": 84.75,
+        "max_gpu_power_w": 92.9,
+        "mean_gpu_power_w": 78.54,
+        "max_gpu_clock_mhz": 2625.0
+      }
+    }
+  },
+  "ready_s": 3.06,
+  "cooldown_before_start_s": 0.1,
+  "props_n_ctx": 98304,
+  "startup_vram_free_mb": 2631.0,
+  "fa_cuda_log_tail": "0.00.137.438 I srv  llama_server: initializing ...\n0.00.137.458 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)\n0.00.138.069 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)\n0.00.142.112 I srv    load_model: loading model '/path/to'\n0.00.474.064 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance\n0.02.281.135 I cmn          init: llama threadpool init, n_threads = 12\n0.02.520.028 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 98304, kv_unified = 'false'\n0.02.523.387 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)\n0.02.523.409 I srv  server_run_i: model loaded\n0.02.523.478 I srv  server_on_li: listening on http://127.0.0.1:9961",
+  "calibrated_prompt_tokens": 96988,
+  "main_prompt_n": 96989,
+  "status": "hardware_abort",
+  "steady_decode_tps": 14.7,
+  "steady_decode_probes": [
+    14.7
+  ],
+  "temp_stats_by_phase": {
+    "prefill_main": {
+      "max_gpu_temp_c": 82.0,
+      "mean_gpu_temp_c": 71.12,
+      "n_samples": 549
+    },
+    "probe_decode": {
+      "max_gpu_temp_c": 87.0,
+      "mean_gpu_temp_c": 85.0,
+      "n_samples": 24
+    }
+  },
+  "final_resource_peak": {
+    "n_samples": 583,
+    "min_avail_phys_mb": 2792.6,
+    "min_avail_commit_mb": 27434.6,
+    "min_vram_free_mb": 2371.0,
+    "max_vram_used_mb": 5587.0,
+    "max_gpu_temp_c": 87.0,
+    "mean_gpu_temp_c": 71.69,
+    "max_gpu_power_w": 105.9,
+    "mean_gpu_power_w": 45.8,
+    "max_gpu_clock_mhz": 2655.0
+  },
+  "abort_reason": "GPU 持续高温：连续 3 次采样 > 86 C（当前 87.0 C）",
+  "finished_at": "2026-12-27T01:47:47+0800",
+  "tight_vram": false
+}

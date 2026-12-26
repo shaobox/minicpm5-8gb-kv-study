@@ -1,0 +1,190 @@
+{
+  "experiment": "E2_112K_boundary_exploratory",
+  "note": "single/double exploratory, NOT verified",
+  "aggregate": {
+    "f16": {
+      "n_valid": 1,
+      "steady_decode_median_tps": 26.8,
+      "steady_decode_min_max": [
+        26.8,
+        26.8
+      ],
+      "all_steady_decodes": [
+        26.8
+      ],
+      "prefill_tps_median": 201.61,
+      "short_decode_median_tps": null,
+      "main_prompt_n": [
+        113537
+      ]
+    }
+  },
+  "runs": [
+    {
+      "tag": "run01_f16",
+      "ctx": 114688,
+      "e_gpu": 9,
+      "kv": "f16",
+      "fa": "on",
+      "args": [
+        "-ngl",
+        "99",
+        "-fa",
+        "on",
+        "-ot",
+        "blk\\.(10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27)\\.ffn_.*_exps=CPU",
+        "-t",
+        "12",
+        "-tb",
+        "8",
+        "-b",
+        "512",
+        "-ub",
+        "128",
+        "-cram",
+        "512",
+        "-ctk",
+        "f16",
+        "-ctv",
+        "f16"
+      ],
+      "safety_thresholds": {
+        "min_avail_phys_mb": 300,
+        "min_avail_commit_mb": 2048,
+        "min_vram_free_mb": 250,
+        "max_gpu_temp_c_sustained": 86,
+        "sustained_hot_consecutive_samples": 3,
+        "max_gpu_temp_c_instant": 93,
+        "cooldown_before_start_c": 62
+      },
+      "started_at": "2026-12-27T02:22:56+0800",
+      "abort_stage": null,
+      "runs": {
+        "main": {
+          "status": "ok",
+          "error": "",
+          "finish_reason": "stop",
+          "prompt_n": 113537,
+          "predicted_n": 71,
+          "ttft_s": 563.257,
+          "total_s": 565.957,
+          "prompt_ms": 563159.502,
+          "prefill_tps": 201.61,
+          "decode_tps": 26.0,
+          "content_chars": 116,
+          "scores": {
+            "needle_hits": 8,
+            "pair_hits": 8,
+            "ordered_8_ok": true,
+            "pair_lines": 8,
+            "format_unique_line_ratio": 1.0
+          },
+          "resource": {
+            "n_samples": 634,
+            "min_avail_phys_mb": 2821.3,
+            "min_avail_commit_mb": 25999.1,
+            "min_vram_free_mb": 392.0,
+            "max_vram_used_mb": 7566.0,
+            "max_gpu_temp_c": 85.0,
+            "mean_gpu_temp_c": 72.69,
+            "max_gpu_power_w": 122.2,
+            "mean_gpu_power_w": 46.24,
+            "max_gpu_clock_mhz": 2640.0
+          },
+          "content": "K1=EMBER-2143\nK2=COBALT-5821\nK3=MAPLE-7364\nK4=QUARTZ-4198\nK5=CINDER-9052\nK6=HARBOR-2675\nK7=LUMEN-6483\nK8=ZENITH-3916"
+        },
+        "dec_probe_1": {
+          "status": "ok",
+          "error": "",
+          "finish_reason": "length",
+          "prompt_n": 113645,
+          "predicted_n": 256,
+          "ttft_s": 0.872,
+          "total_s": 10.398,
+          "prompt_ms": 663.185,
+          "prefill_tps": 134.2,
+          "decode_tps": 26.78,
+          "content_chars": 462,
+          "resource": {
+            "n_samples": 11,
+            "min_avail_phys_mb": 6111.8,
+            "min_avail_commit_mb": 25981.8,
+            "min_vram_free_mb": 392.0,
+            "max_vram_used_mb": 7566.0,
+            "max_gpu_temp_c": 76.0,
+            "mean_gpu_temp_c": 75.0,
+            "max_gpu_power_w": 68.4,
+            "mean_gpu_power_w": 53.14,
+            "max_gpu_clock_mhz": 2625.0
+          }
+        },
+        "dec_probe_2": {
+          "status": "ok",
+          "error": "",
+          "finish_reason": "length",
+          "prompt_n": 113643,
+          "predicted_n": 256,
+          "ttft_s": 0.395,
+          "total_s": 9.901,
+          "prompt_ms": 251.186,
+          "prefill_tps": 119.43,
+          "decode_tps": 26.83,
+          "content_chars": 418,
+          "resource": {
+            "n_samples": 10,
+            "min_avail_phys_mb": 6103.6,
+            "min_avail_commit_mb": 25992.8,
+            "min_vram_free_mb": 392.0,
+            "max_vram_used_mb": 7566.0,
+            "max_gpu_temp_c": 76.0,
+            "mean_gpu_temp_c": 74.8,
+            "max_gpu_power_w": 55.4,
+            "mean_gpu_power_w": 52.08,
+            "max_gpu_clock_mhz": 2625.0
+          }
+        }
+      },
+      "ready_s": 2.54,
+      "cooldown_before_start_s": 10.2,
+      "props_n_ctx": 114688,
+      "startup_vram_free_mb": 432.0,
+      "fa_cuda_log_tail": "0.00.139.700 I srv  llama_server: initializing ...\n0.00.139.710 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)\n0.00.140.258 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)\n0.00.152.984 I srv    load_model: loading model '/path/to'\n0.00.322.213 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 99, abort\n0.00.410.202 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance\n0.02.048.071 I cmn          init: llama threadpool init, n_threads = 12\n0.02.332.385 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 114688, kv_unified = 'false'\n0.02.336.187 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)\n0.02.336.208 I srv  server_run_i: model loaded\n0.02.336.284 I srv  server_on_li: listening on http://127.0.0.1:9961",
+      "calibrated_prompt_tokens": 113536,
+      "main_prompt_n": 113537,
+      "steady_decode_tps": 26.8,
+      "steady_decode_probes": [
+        26.78,
+        26.83
+      ],
+      "temp_stats_by_phase": {
+        "prefill_main": {
+          "max_gpu_temp_c": 85.0,
+          "mean_gpu_temp_c": 72.68,
+          "n_samples": 631
+        },
+        "probe_decode": {
+          "max_gpu_temp_c": 76.0,
+          "mean_gpu_temp_c": 74.91,
+          "n_samples": 22
+        }
+      },
+      "status": "ok",
+      "final_resource_peak": {
+        "n_samples": 661,
+        "min_avail_phys_mb": 2821.3,
+        "min_avail_commit_mb": 25981.8,
+        "min_vram_free_mb": 392.0,
+        "max_vram_used_mb": 7566.0,
+        "max_gpu_temp_c": 85.0,
+        "mean_gpu_temp_c": 72.69,
+        "max_gpu_power_w": 122.2,
+        "mean_gpu_power_w": 46.24,
+        "max_gpu_clock_mhz": 2640.0
+      },
+      "abort_reason": null,
+      "finished_at": "2026-12-27T02:32:56+0800",
+      "tight_vram": false,
+      "run_index": 1
+    }
+  ]
+}

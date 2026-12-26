@@ -1,0 +1,103 @@
+{
+  "experiment": "E6_f16_slot_persist",
+  "started_at": "2026-12-27T03:50:24+0800",
+  "safety_thresholds": {
+    "min_avail_phys_mb": 300,
+    "min_avail_commit_mb": 2048,
+    "min_vram_free_mb": 250,
+    "max_gpu_temp_c_sustained": 86,
+    "sustained_hot_consecutive_samples": 3,
+    "max_gpu_temp_c_instant": 93,
+    "cooldown_before_start_c": 62
+  },
+  "cold_prefill": {
+    "status": "ok",
+    "error": "",
+    "finish_reason": "stop",
+    "prompt_n": 27353,
+    "predicted_n": 71,
+    "ttft_s": 98.367,
+    "total_s": 100.085,
+    "prompt_ms": 98340.47,
+    "prefill_tps": 278.15,
+    "decode_tps": 40.79,
+    "content_chars": 116,
+    "scores": {
+      "needle_hits": 8,
+      "pair_hits": 8,
+      "ordered_8_ok": true,
+      "pair_lines": 8,
+      "format_unique_line_ratio": 1.0
+    },
+    "resource": {
+      "n_samples": 111,
+      "min_avail_phys_mb": 2840.9,
+      "min_avail_commit_mb": 26375.6,
+      "min_vram_free_mb": 967.0,
+      "max_vram_used_mb": 6991.0,
+      "max_gpu_temp_c": 77.0,
+      "mean_gpu_temp_c": 68.47,
+      "max_gpu_power_w": 91.1,
+      "mean_gpu_power_w": 39.95,
+      "max_gpu_clock_mhz": 2655.0
+    }
+  },
+  "save_s": 0.791,
+  "slot_file_bytes": 786711748,
+  "save_prompt_n": 27353,
+  "run1_peak": {
+    "n_samples": 117,
+    "min_avail_phys_mb": 2840.9,
+    "min_avail_commit_mb": 26375.6,
+    "min_vram_free_mb": 967.0,
+    "max_vram_used_mb": 6991.0,
+    "max_gpu_temp_c": 77.0,
+    "mean_gpu_temp_c": 68.02,
+    "max_gpu_power_w": 91.1,
+    "mean_gpu_power_w": 38.71,
+    "max_gpu_clock_mhz": 2655.0
+  },
+  "restart_ready_s": 3.07,
+  "restore_s": 0.344,
+  "post_restore_query": {
+    "status": "ok",
+    "error": "",
+    "finish_reason": "stop",
+    "prompt_n": 27467,
+    "predicted_n": 18,
+    "ttft_s": 0.937,
+    "total_s": 1.36,
+    "prompt_ms": 907.599,
+    "prefill_tps": 104.67,
+    "decode_tps": 40.27,
+    "content_chars": 28,
+    "resource": {
+      "n_samples": 1,
+      "min_avail_phys_mb": 3019.6,
+      "min_avail_commit_mb": 26429.1,
+      "min_vram_free_mb": 991.0,
+      "max_vram_used_mb": 6967.0,
+      "max_gpu_temp_c": 63.0,
+      "mean_gpu_temp_c": 63.0,
+      "max_gpu_power_w": 18.8,
+      "mean_gpu_power_w": 18.83,
+      "max_gpu_clock_mhz": 2175.0
+    },
+    "k3_ok": true,
+    "k6_ok": true,
+    "content": "K3=MAPLE-7364\nK6=HARBOR-2675"
+  },
+  "run2_peak": {
+    "n_samples": 7,
+    "min_avail_phys_mb": 3019.6,
+    "min_avail_commit_mb": 26429.1,
+    "min_vram_free_mb": 991.0,
+    "max_vram_used_mb": 6967.0,
+    "max_gpu_temp_c": 63.0,
+    "mean_gpu_temp_c": 62.43,
+    "max_gpu_power_w": 21.8,
+    "mean_gpu_power_w": 16.34,
+    "max_gpu_clock_mhz": 2610.0
+  },
+  "finished_at": "2026-12-27T03:52:23+0800"
+}

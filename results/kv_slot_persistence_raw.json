@@ -1,0 +1,65 @@
+{
+  "ctx": 32768,
+  "target": 27500,
+  "args": [
+    "-ngl",
+    "99",
+    "-fa",
+    "on",
+    "-ot",
+    "blk\\.(19|20|21|22|23|24|25|26|27)\\.ffn_.*_exps=CPU",
+    "-ctk",
+    "q4_0",
+    "-ctv",
+    "q4_0",
+    "-cram",
+    "512",
+    "--slot-save-path",
+    "<PROJECT>/benchmark\\context_research_2026_12_26\\slot_persist_test\\slots"
+  ],
+  "cold_main": {
+    "prompt_n": 27437,
+    "ttft_s": 31.679,
+    "prompt_ms": 31649.276,
+    "predicted_per_second": 30.643638993417746,
+    "content": "K1=EMBER-2143\nK2=COBALT-5821\nK3=MAPLE-7364\nK4=QUARTZ-4198\nK5=CINDER-9052\nK6=HARBOR-2675\nK7=LUMEN-6483\nK8=ZENITH-3916",
+    "scores": {
+      "needle_hits": 8,
+      "pair_hits": 8,
+      "ordered_8_ok": true,
+      "pair_lines": 8,
+      "format_unique_line_ratio": 1.0
+    }
+  },
+  "save_http_s": 1.0859,
+  "save_resp": {
+    "id_slot": 0,
+    "filename": "slot32k.bin",
+    "n_saved": 27507,
+    "n_written": 222257284,
+    "timings": {
+      "save_ms": 1081.804
+    }
+  },
+  "slot_file_bytes": 222257284,
+  "restart_ready_s": 6.69,
+  "restore_http_s": 0.7328,
+  "restore_resp": {
+    "id_slot": 0,
+    "filename": "slot32k.bin",
+    "n_restored": 27507,
+    "n_read": 222257284,
+    "timings": {
+      "restore_ms": 708.01
+    }
+  },
+  "post_restore_query": {
+    "prompt_n": 27551,
+    "ttft_s": 1.88,
+    "prompt_ms": 1839.429,
+    "prompt_per_second": 51.646462027074705,
+    "content": "K3=MAPLE-7364\nK6=HARBOR-2675",
+    "k3_ok": true,
+    "k6_ok": true
+  }
+}

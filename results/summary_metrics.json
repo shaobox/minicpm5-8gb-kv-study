@@ -1,0 +1,2220 @@
+{
+  "environment": {
+    "cpu": "Intel Core i7-14650HX (8P+8E, 16C/24T, AVX2, no AVX-512/AMX)",
+    "laptop": "Lenovo 83DG",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU 8188 MiB",
+    "driver": "NVIDIA GeForce RTX 4060 Laptop GPU, 576.52, 8188 MiB",
+    "os_build": {
+      "platform": "win32",
+      "windows_build": 26100,
+      "windows_version": "10.0",
+      "service_pack": "",
+      "machine": "AMD64"
+    },
+    "llama_cpp": "version: 1.1.1-dev (build 13171, commit 88405c1af)\nbuilt with Clang 22.1.8 for Windows x86_64",
+    "cuda_dlls": {
+      "cublas64_12.dll": 100033536,
+      "cudart64_12.dll": 553984,
+      "cublasLt64_12.dll": 473551360
+    },
+    "gpu_power_limits_readonly": [
+      "Average Power Draw                : 12.52 W",
+      "Instantaneous Power Draw          : 12.36 W",
+      "Current Power Limit               : 115.00 W",
+      "Requested Power Limit             : 115.00 W",
+      "Default Power Limit               : 55.00 W",
+      "Min Power Limit                   : 5.00 W",
+      "Max Power Limit                   : 140.00 W",
+      "Average Power Draw                : N/A",
+      "Instantaneous Power Draw          : N/A",
+      "Average Power Draw                : N/A",
+      "Instantaneous Power Draw          : N/A",
+      "Current Power Limit               : N/A"
+    ],
+    "power_note": "vBIOS/Dynamic Boost varies the active power limit (Default 55 W, observed up to ~120 W, Max 140 W). Power limits were never raised or modified (non-admin; nvidia-smi -pl rejected).",
+    "model": "MiniCPM5-15B-A2.5B-Q4_K_M.gguf (official OpenBMB, unmodified, no re-quantization)",
+    "ram_total_gib": 15.78,
+    "nsys_available": false
+  },
+  "safety_thresholds": {
+    "min_avail_phys_mb": 300,
+    "min_avail_commit_mb": 2048,
+    "min_vram_free_mb": 250,
+    "max_gpu_temp_c_sustained": 86,
+    "sustained_hot_consecutive_samples": 3,
+    "max_gpu_temp_c_instant": 93,
+    "cooldown_before_start_c": 62,
+    "tight_vram_band_mb": [
+      250,
+      350
+    ]
+  },
+  "controlled_48k_kv_ab": {
+    "q4_0": {
+      "n_valid": 3,
+      "steady_decode_median_tps": 21.88,
+      "steady_decode_min_max": [
+        21.74,
+        21.94
+      ],
+      "all_steady_decodes": [
+        21.88,
+        21.94,
+        21.74
+      ],
+      "prefill_tps_median": 241.04,
+      "ttft_s_median": 198.9
+    },
+    "f16": {
+      "n_valid": 3,
+      "steady_decode_median_tps": 35.19,
+      "steady_decode_min_max": [
+        34.79,
+        35.28
+      ],
+      "all_steady_decodes": [
+        35.28,
+        35.19,
+        34.79
+      ],
+      "prefill_tps_median": 244.13,
+      "ttft_s_median": 196.41
+    }
+  },
+  "e1_96k_same_placement_kv_ab": {
+    "ctx": 98304,
+    "e_gpu": 10,
+    "prompt_tokens": 96989,
+    "threads_batch": "-t 12 -tb 8 -b 512 -ub 128 -cram 512",
+    "f16": {
+      "n_valid": 3,
+      "steady_decode_median_tps": 28.39,
+      "steady_decode_min_max": [
+        28.38,
+        28.52
+      ],
+      "all_steady_decodes": [
+        28.38,
+        28.39,
+        28.52
+      ],
+      "prefill_tps_median": 213.96,
+      "short_decode_median_tps": 40.9,
+      "main_prompt_n": [
+        96989,
+        96989,
+        96989
+      ]
+    },
+    "q4_0": {
+      "n_valid": 0,
+      "thermally_infeasible": true,
+      "note": "q4 KV decode at 96K reaches 87-88 C (VEC dequant path, high power) and triggers the sustained >86 C gate during decode_probe_2 on both attempts; per handoff 3.4 the config is declared infeasible on this chassis. Partial dec_probe_1 speeds are exploratory only.",
+      "partial_runs": [
+        {
+          "tag": "run01_q4_0",
+          "status": "hardware_abort",
+          "dec_probe_1_tps": 14.7,
+          "abort_stage": "decode_probe_2",
+          "decode_temp_max_c": 87.0,
+          "abort_reason": "GPU 持续高温：连续 3 次采样 > 86 C（当前 87.0 C）"
+        },
+        {
+          "tag": "run03_q4_0",
+          "status": "hardware_abort",
+          "dec_probe_1_tps": 14.33,
+          "abort_stage": "decode_probe_2",
+          "decode_temp_max_c": 88.0,
+          "abort_reason": "GPU 持续高温：连续 3 次采样 > 86 C（当前 87.0 C）"
+        }
+      ]
+    },
+    "per_run_f16": [
+      {
+        "tag": "run02_f16",
+        "steady_decode_tps": 28.38,
+        "prefill_tps": 208.8,
+        "short_decode_tps": 40.57,
+        "decode_temp_max_c": 77.0,
+        "prefill_temp_max_c": 83.0,
+        "min_vram_free_mb": 452.0,
+        "max_gpu_power_w": 114.9,
+        "mean_gpu_power_w": 44.55,
+        "max_gpu_clock_mhz": 2640.0
+      },
+      {
+        "tag": "run04_f16",
+        "steady_decode_tps": 28.39,
+        "prefill_tps": 213.96,
+        "short_decode_tps": 40.9,
+        "decode_temp_max_c": 75.0,
+        "prefill_temp_max_c": 83.0,
+        "min_vram_free_mb": 583.0,
+        "max_gpu_power_w": 114.1,
+        "mean_gpu_power_w": 44.46,
+        "max_gpu_clock_mhz": 2640.0
+      },
+      {
+        "tag": "run05_f16",
+        "steady_decode_tps": 28.52,
+        "prefill_tps": 214.4,
+        "short_decode_tps": 40.91,
+        "decode_temp_max_c": 75.0,
+        "prefill_temp_max_c": 85.0,
+        "min_vram_free_mb": 452.0,
+        "max_gpu_power_w": 118.6,
+        "mean_gpu_power_w": 45.21,
+        "max_gpu_clock_mhz": 2640.0
+      }
+    ]
+  },
+  "e2_112k_boundary_exploratory": {
+    "note": "single exploratory run (n=1), NOT a verified ceiling",
+    "runs": [
+      {
+        "tag": "run01_f16",
+        "ctx": 114688,
+        "e_gpu": 9,
+        "kv": "f16",
+        "fa": "on",
+        "args": [
+          "-ngl",
+          "99",
+          "-fa",
+          "on",
+          "-ot",
+          "blk\\.(10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27)\\.ffn_.*_exps=CPU",
+          "-t",
+          "12",
+          "-tb",
+          "8",
+          "-b",
+          "512",
+          "-ub",
+          "128",
+          "-cram",
+          "512",
+          "-ctk",
+          "f16",
+          "-ctv",
+          "f16"
+        ],
+        "safety_thresholds": {
+          "min_avail_phys_mb": 300,
+          "min_avail_commit_mb": 2048,
+          "min_vram_free_mb": 250,
+          "max_gpu_temp_c_sustained": 86,
+          "sustained_hot_consecutive_samples": 3,
+          "max_gpu_temp_c_instant": 93,
+          "cooldown_before_start_c": 62
+        },
+        "started_at": "2026-12-27T02:22:56+0800",
+        "abort_stage": null,
+        "runs": {
+          "main": {
+            "status": "ok",
+            "error": "",
+            "finish_reason": "stop",
+            "prompt_n": 113537,
+            "predicted_n": 71,
+            "ttft_s": 563.257,
+            "total_s": 565.957,
+            "prompt_ms": 563159.502,
+            "prefill_tps": 201.61,
+            "decode_tps": 26.0,
+            "content_chars": 116,
+            "scores": {
+              "needle_hits": 8,
+              "pair_hits": 8,
+              "ordered_8_ok": true,
+              "pair_lines": 8,
+              "format_unique_line_ratio": 1.0
+            },
+            "resource": {
+              "n_samples": 634,
+              "min_avail_phys_mb": 2821.3,
+              "min_avail_commit_mb": 25999.1,
+              "min_vram_free_mb": 392.0,
+              "max_vram_used_mb": 7566.0,
+              "max_gpu_temp_c": 85.0,
+              "mean_gpu_temp_c": 72.69,
+              "max_gpu_power_w": 122.2,
+              "mean_gpu_power_w": 46.24,
+              "max_gpu_clock_mhz": 2640.0
+            },
+            "content": "K1=EMBER-2143\nK2=COBALT-5821\nK3=MAPLE-7364\nK4=QUARTZ-4198\nK5=CINDER-9052\nK6=HARBOR-2675\nK7=LUMEN-6483\nK8=ZENITH-3916"
+          },
+          "dec_probe_1": {
+            "status": "ok",
+            "error": "",
+            "finish_reason": "length",
+            "prompt_n": 113645,
+            "predicted_n": 256,
+            "ttft_s": 0.872,
+            "total_s": 10.398,
+            "prompt_ms": 663.185,
+            "prefill_tps": 134.2,
+            "decode_tps": 26.78,
+            "content_chars": 462,
+            "resource": {
+              "n_samples": 11,
+              "min_avail_phys_mb": 6111.8,
+              "min_avail_commit_mb": 25981.8,
+              "min_vram_free_mb": 392.0,
+              "max_vram_used_mb": 7566.0,
+              "max_gpu_temp_c": 76.0,
+              "mean_gpu_temp_c": 75.0,
+              "max_gpu_power_w": 68.4,
+              "mean_gpu_power_w": 53.14,
+              "max_gpu_clock_mhz": 2625.0
+            }
+          },
+          "dec_probe_2": {
+            "status": "ok",
+            "error": "",
+            "finish_reason": "length",
+            "prompt_n": 113643,
+            "predicted_n": 256,
+            "ttft_s": 0.395,
+            "total_s": 9.901,
+            "prompt_ms": 251.186,
+            "prefill_tps": 119.43,
+            "decode_tps": 26.83,
+            "content_chars": 418,
+            "resource": {
+              "n_samples": 10,
+              "min_avail_phys_mb": 6103.6,
+              "min_avail_commit_mb": 25992.8,
+              "min_vram_free_mb": 392.0,
+              "max_vram_used_mb": 7566.0,
+              "max_gpu_temp_c": 76.0,
+              "mean_gpu_temp_c": 74.8,
+              "max_gpu_power_w": 55.4,
+              "mean_gpu_power_w": 52.08,
+              "max_gpu_clock_mhz": 2625.0
+            }
+          }
+        },
+        "ready_s": 2.54,
+        "cooldown_before_start_s": 10.2,
+        "props_n_ctx": 114688,
+        "startup_vram_free_mb": 432.0,
+        "fa_cuda_log_tail": "0.00.139.700 I srv  llama_server: initializing ...\n0.00.139.710 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)\n0.00.140.258 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)\n0.00.152.984 I srv    load_model: loading model '/path/to'\n0.00.322.213 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 99, abort\n0.00.410.202 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance\n0.02.048.071 I cmn          init: llama threadpool init, n_threads = 12\n0.02.332.385 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 114688, kv_unified = 'false'\n0.02.336.187 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)\n0.02.336.208 I srv  server_run_i: model loaded\n0.02.336.284 I srv  server_on_li: listening on http://127.0.0.1:9961",
+        "calibrated_prompt_tokens": 113536,
+        "main_prompt_n": 113537,
+        "steady_decode_tps": 26.8,
+        "steady_decode_probes": [
+          26.78,
+          26.83
+        ],
+        "temp_stats_by_phase": {
+          "prefill_main": {
+            "max_gpu_temp_c": 85.0,
+            "mean_gpu_temp_c": 72.68,
+            "n_samples": 631
+          },
+          "probe_decode": {
+            "max_gpu_temp_c": 76.0,
+            "mean_gpu_temp_c": 74.91,
+            "n_samples": 22
+          }
+        },
+        "status": "ok",
+        "final_resource_peak": {
+          "n_samples": 661,
+          "min_avail_phys_mb": 2821.3,
+          "min_avail_commit_mb": 25981.8,
+          "min_vram_free_mb": 392.0,
+          "max_vram_used_mb": 7566.0,
+          "max_gpu_temp_c": 85.0,
+          "mean_gpu_temp_c": 72.69,
+          "max_gpu_power_w": 122.2,
+          "mean_gpu_power_w": 46.24,
+          "max_gpu_clock_mhz": 2640.0
+        },
+        "abort_reason": null,
+        "finished_at": "2026-12-27T02:32:56+0800",
+        "tight_vram": false,
+        "run_index": 1
+      }
+    ]
+  },
+  "e3_clean_quality_kv_ab": {
+    "method": "64K window, E_gpu=10, -t 12 -tb 8 -b 512 -ub 128; 3 isomorphic parallel corpora x 10 questions; slot-restore before each single-turn query (no cross-question history); P=proportional fact positions, F=facts fixed early; depths 8K control and 64K.",
+    "aggregate": {
+      "per_condition": {
+        "q4_0|P|8k": {
+          "k": 30,
+          "n": 30,
+          "pass_rate": 1.0,
+          "wilson95": [
+            0.8865,
+            1.0
+          ]
+        },
+        "q4_0|P|64k": {
+          "k": 25,
+          "n": 30,
+          "pass_rate": 0.8333,
+          "wilson95": [
+            0.6644,
+            0.9266
+          ]
+        },
+        "q4_0|F|8k": {
+          "k": 29,
+          "n": 30,
+          "pass_rate": 0.9667,
+          "wilson95": [
+            0.8333,
+            0.9941
+          ]
+        },
+        "q4_0|F|64k": {
+          "k": 29,
+          "n": 30,
+          "pass_rate": 0.9667,
+          "wilson95": [
+            0.8333,
+            0.9941
+          ]
+        },
+        "f16|P|8k": {
+          "k": 30,
+          "n": 30,
+          "pass_rate": 1.0,
+          "wilson95": [
+            0.8865,
+            1.0
+          ]
+        },
+        "f16|P|64k": {
+          "k": 28,
+          "n": 30,
+          "pass_rate": 0.9333,
+          "wilson95": [
+            0.7868,
+            0.9815
+          ]
+        },
+        "f16|F|8k": {
+          "k": 30,
+          "n": 30,
+          "pass_rate": 1.0,
+          "wilson95": [
+            0.8865,
+            1.0
+          ]
+        },
+        "f16|F|64k": {
+          "k": 30,
+          "n": 30,
+          "pass_rate": 1.0,
+          "wilson95": [
+            0.8865,
+            1.0
+          ]
+        }
+      },
+      "paired_discordance": {
+        "P|8k": {
+          "paired_n": 30,
+          "both_correct": 30,
+          "both_wrong": 0,
+          "q4_only_correct": 0,
+          "f16_only_correct": 0
+        },
+        "P|64k": {
+          "paired_n": 30,
+          "both_correct": 25,
+          "both_wrong": 2,
+          "q4_only_correct": 0,
+          "f16_only_correct": 3
+        },
+        "F|8k": {
+          "paired_n": 30,
+          "both_correct": 29,
+          "both_wrong": 0,
+          "q4_only_correct": 0,
+          "f16_only_correct": 1
+        },
+        "F|64k": {
+          "paired_n": 30,
+          "both_correct": 29,
+          "both_wrong": 0,
+          "q4_only_correct": 0,
+          "f16_only_correct": 1
+        }
+      },
+      "failed_questions": [
+        {
+          "instance": 0,
+          "kv": "q4_0",
+          "mode": "P",
+          "depth": "64k",
+          "qid": "Q08_multihop_3",
+          "expected": [
+            "值班室红"
+          ],
+          "answer": "服务站白",
+          "fact_offsets": {
+            "F00": {
+              "char": 3248,
+              "est_token": 1795
+            },
+            "F01": {
+              "char": 10833,
+              "est_token": 5985
+            },
+            "F02": {
+              "char": 17407,
+              "est_token": 9617
+            },
+            "F03": {
+              "char": 23824,
+              "est_token": 13163
+            },
+            "F04": {
+              "char": 30411,
+              "est_token": 16802
+            },
+            "F05": {
+              "char": 38984,
+              "est_token": 21539
+            },
+            "F06": {
+              "char": 47687,
+              "est_token": 26347
+            },
+            "F07": {
+              "char": 56502,
+              "est_token": 31218
+            },
+            "F08": {
+              "char": 62936,
+              "est_token": 34772
+            },
+            "F09": {
+              "char": 69516,
+              "est_token": 38408
+            },
+            "F10": {
+              "char": 80234,
+              "est_token": 44330
+            },
+            "F11": {
+              "char": 90021,
+              "est_token": 49737
+            }
+          }
+        },
+        {
+          "instance": 1,
+          "kv": "q4_0",
+          "mode": "P",
+          "depth": "64k",
+          "qid": "Q07_multihop_2",
+          "expected": [
+            "服务站金"
+          ],
+          "answer": "驿站红",
+          "fact_offsets": {
+            "F00": {
+              "char": 3248,
+              "est_token": 1795
+            },
+            "F01": {
+              "char": 10833,
+              "est_token": 5985
+            },
+            "F02": {
+              "char": 17407,
+              "est_token": 9617
+            },
+            "F03": {
+              "char": 23824,
+              "est_token": 13163
+            },
+            "F04": {
+              "char": 30411,
+              "est_token": 16802
+            },
+            "F05": {
+              "char": 38984,
+              "est_token": 21539
+            },
+            "F06": {
+              "char": 47687,
+              "est_token": 26347
+            },
+            "F07": {
+              "char": 56502,
+              "est_token": 31218
+            },
+            "F08": {
+              "char": 62936,
+              "est_token": 34772
+            },
+            "F09": {
+              "char": 69516,
+              "est_token": 38408
+            },
+            "F10": {
+              "char": 80234,
+              "est_token": 44330
+            },
+            "F11": {
+              "char": 90021,
+              "est_token": 49737
+            }
+          }
+        },
+        {
+          "instance": 1,
+          "kv": "q4_0",
+          "mode": "P",
+          "depth": "64k",
+          "qid": "Q08_multihop_3",
+          "expected": [
+            "值班室碧"
+          ],
+          "answer": "服务站金",
+          "fact_offsets": {
+            "F00": {
+              "char": 3248,
+              "est_token": 1795
+            },
+            "F01": {
+              "char": 10833,
+              "est_token": 5985
+            },
+            "F02": {
+              "char": 17407,
+              "est_token": 9617
+            },
+            "F03": {
+              "char": 23824,
+              "est_token": 13163
+            },
+            "F04": {
+              "char": 30411,
+              "est_token": 16802
+            },
+            "F05": {
+              "char": 38984,
+              "est_token": 21539
+            },
+            "F06": {
+              "char": 47687,
+              "est_token": 26347
+            },
+            "F07": {
+              "char": 56502,
+              "est_token": 31218
+            },
+            "F08": {
+              "char": 62936,
+              "est_token": 34772
+            },
+            "F09": {
+              "char": 69516,
+              "est_token": 38408
+            },
+            "F10": {
+              "char": 80234,
+              "est_token": 44330
+            },
+            "F11": {
+              "char": 90021,
+              "est_token": 49737
+            }
+          }
+        },
+        {
+          "instance": 1,
+          "kv": "f16",
+          "mode": "P",
+          "depth": "64k",
+          "qid": "Q07_multihop_2",
+          "expected": [
+            "服务站金"
+          ],
+          "answer": "驿站红",
+          "fact_offsets": {
+            "F00": {
+              "char": 3248,
+              "est_token": 1795
+            },
+            "F01": {
+              "char": 10833,
+              "est_token": 5985
+            },
+            "F02": {
+              "char": 17407,
+              "est_token": 9617
+            },
+            "F03": {
+              "char": 23824,
+              "est_token": 13163
+            },
+            "F04": {
+              "char": 30411,
+              "est_token": 16802
+            },
+            "F05": {
+              "char": 38984,
+              "est_token": 21539
+            },
+            "F06": {
+              "char": 47687,
+              "est_token": 26347
+            },
+            "F07": {
+              "char": 56502,
+              "est_token": 31218
+            },
+            "F08": {
+              "char": 62936,
+              "est_token": 34772
+            },
+            "F09": {
+              "char": 69516,
+              "est_token": 38408
+            },
+            "F10": {
+              "char": 80234,
+              "est_token": 44330
+            },
+            "F11": {
+              "char": 90021,
+              "est_token": 49737
+            }
+          }
+        },
+        {
+          "instance": 1,
+          "kv": "f16",
+          "mode": "P",
+          "depth": "64k",
+          "qid": "Q08_multihop_3",
+          "expected": [
+            "值班室碧"
+          ],
+          "answer": "服务站金",
+          "fact_offsets": {
+            "F00": {
+              "char": 3248,
+              "est_token": 1795
+            },
+            "F01": {
+              "char": 10833,
+              "est_token": 5985
+            },
+            "F02": {
+              "char": 17407,
+              "est_token": 9617
+            },
+            "F03": {
+              "char": 23824,
+              "est_token": 13163
+            },
+            "F04": {
+              "char": 30411,
+              "est_token": 16802
+            },
+            "F05": {
+              "char": 38984,
+              "est_token": 21539
+            },
+            "F06": {
+              "char": 47687,
+              "est_token": 26347
+            },
+            "F07": {
+              "char": 56502,
+              "est_token": 31218
+            },
+            "F08": {
+              "char": 62936,
+              "est_token": 34772
+            },
+            "F09": {
+              "char": 69516,
+              "est_token": 38408
+            },
+            "F10": {
+              "char": 80234,
+              "est_token": 44330
+            },
+            "F11": {
+              "char": 90021,
+              "est_token": 49737
+            }
+          }
+        },
+        {
+          "instance": 2,
+          "kv": "q4_0",
+          "mode": "P",
+          "depth": "64k",
+          "qid": "Q08_multihop_3",
+          "expected": [
+            "值班室绿"
+          ],
+          "answer": "服务站金",
+          "fact_offsets": {
+            "F00": {
+              "char": 3248,
+              "est_token": 1795
+            },
+            "F01": {
+              "char": 10833,
+              "est_token": 5985
+            },
+            "F02": {
+              "char": 17407,
+              "est_token": 9617
+            },
+            "F03": {
+              "char": 23824,
+              "est_token": 13163
+            },
+            "F04": {
+              "char": 30258,
+              "est_token": 16718
+            },
+            "F05": {
+              "char": 38984,
+              "est_token": 21539
+            },
+            "F06": {
+              "char": 47687,
+              "est_token": 26347
+            },
+            "F07": {
+              "char": 56349,
+              "est_token": 31133
+            },
+            "F08": {
+              "char": 62936,
+              "est_token": 34772
+            },
+            "F09": {
+              "char": 69363,
+              "est_token": 38323
+            },
+            "F10": {
+              "char": 80234,
+              "est_token": 44329
+            },
+            "F11": {
+              "char": 89869,
+              "est_token": 49653
+            }
+          }
+        },
+        {
+          "instance": 2,
+          "kv": "q4_0",
+          "mode": "P",
+          "depth": "64k",
+          "qid": "Q04_distractor_pair_d",
+          "expected": [
+            "VX-4181"
+          ],
+          "answer": "VX-4155",
+          "fact_offsets": {
+            "F00": {
+              "char": 3248,
+              "est_token": 1795
+            },
+            "F01": {
+              "char": 10833,
+              "est_token": 5985
+            },
+            "F02": {
+              "char": 17407,
+              "est_token": 9617
+            },
+            "F03": {
+              "char": 23824,
+              "est_token": 13163
+            },
+            "F04": {
+              "char": 30258,
+              "est_token": 16718
+            },
+            "F05": {
+              "char": 38984,
+              "est_token": 21539
+            },
+            "F06": {
+              "char": 47687,
+              "est_token": 26347
+            },
+            "F07": {
+              "char": 56349,
+              "est_token": 31133
+            },
+            "F08": {
+              "char": 62936,
+              "est_token": 34772
+            },
+            "F09": {
+              "char": 69363,
+              "est_token": 38323
+            },
+            "F10": {
+              "char": 80234,
+              "est_token": 44329
+            },
+            "F11": {
+              "char": 89869,
+              "est_token": 49653
+            }
+          }
+        },
+        {
+          "instance": 2,
+          "kv": "q4_0",
+          "mode": "F",
+          "depth": "8k",
+          "qid": "Q08_multihop_3",
+          "expected": [
+            "值班室绿"
+          ],
+          "answer": "服务站金",
+          "fact_offsets": {
+            "F00": {
+              "char": 53,
+              "est_token": 30
+            },
+            "F01": {
+              "char": 177,
+              "est_token": 99
+            },
+            "F02": {
+              "char": 202,
+              "est_token": 113
+            },
+            "F03": {
+              "char": 222,
+              "est_token": 125
+            },
+            "F04": {
+              "char": 263,
+              "est_token": 148
+            },
+            "F05": {
+              "char": 300,
+              "est_token": 168
+            },
+            "F06": {
+              "char": 325,
+              "est_token": 182
+            },
+            "F07": {
+              "char": 450,
+              "est_token": 252
+            },
+            "F08": {
+              "char": 488,
+              "est_token": 274
+            },
+            "F09": {
+              "char": 515,
+              "est_token": 289
+            },
+            "F10": {
+              "char": 572,
+              "est_token": 321
+            },
+            "F11": {
+              "char": 612,
+              "est_token": 343
+            }
+          }
+        },
+        {
+          "instance": 2,
+          "kv": "q4_0",
+          "mode": "F",
+          "depth": "64k",
+          "qid": "Q08_multihop_3",
+          "expected": [
+            "值班室绿"
+          ],
+          "answer": "服务站金",
+          "fact_offsets": {
+            "F00": {
+              "char": 53,
+              "est_token": 29
+            },
+            "F01": {
+              "char": 177,
+              "est_token": 98
+            },
+            "F02": {
+              "char": 202,
+              "est_token": 112
+            },
+            "F03": {
+              "char": 222,
+              "est_token": 123
+            },
+            "F04": {
+              "char": 263,
+              "est_token": 145
+            },
+            "F05": {
+              "char": 300,
+              "est_token": 166
+            },
+            "F06": {
+              "char": 325,
+              "est_token": 180
+            },
+            "F07": {
+              "char": 450,
+              "est_token": 249
+            },
+            "F08": {
+              "char": 488,
+              "est_token": 270
+            },
+            "F09": {
+              "char": 515,
+              "est_token": 285
+            },
+            "F10": {
+              "char": 572,
+              "est_token": 316
+            },
+            "F11": {
+              "char": 612,
+              "est_token": 338
+            }
+          }
+        }
+      ]
+    }
+  },
+  "e4_fa_ablation_48k": {
+    "ctx": 65536,
+    "e_gpu": 13,
+    "runs": [
+      {
+        "tag": "A_q4_faon",
+        "ctx": 65536,
+        "e_gpu": 13,
+        "kv": "q4_0",
+        "fa": "on",
+        "args": [
+          "-ngl",
+          "99",
+          "-fa",
+          "on",
+          "-ot",
+          "blk\\.(14|15|16|17|18|19|20|21|22|23|24|25|26|27)\\.ffn_.*_exps=CPU",
+          "-t",
+          "12",
+          "-tb",
+          "8",
+          "-b",
+          "512",
+          "-ub",
+          "128",
+          "-cram",
+          "512",
+          "-ctk",
+          "q4_0",
+          "-ctv",
+          "q4_0"
+        ],
+        "safety_thresholds": {
+          "min_avail_phys_mb": 300,
+          "min_avail_commit_mb": 2048,
+          "min_vram_free_mb": 250,
+          "max_gpu_temp_c_sustained": 86,
+          "sustained_hot_consecutive_samples": 3,
+          "max_gpu_temp_c_instant": 93,
+          "cooldown_before_start_c": 62
+        },
+        "started_at": "2026-12-27T03:42:18+0800",
+        "abort_stage": null,
+        "runs": {
+          "main": {
+            "status": "ok",
+            "error": "",
+            "finish_reason": "stop",
+            "prompt_n": 47933,
+            "predicted_n": 71,
+            "ttft_s": 200.043,
+            "total_s": 203.299,
+            "prompt_ms": 199988.627,
+            "prefill_tps": 239.68,
+            "decode_tps": 21.52,
+            "content_chars": 116,
+            "scores": {
+              "needle_hits": 8,
+              "pair_hits": 8,
+              "ordered_8_ok": true,
+              "pair_lines": 8,
+              "format_unique_line_ratio": 1.0
+            },
+            "resource": {
+              "n_samples": 224,
+              "min_avail_phys_mb": 2747.8,
+              "min_avail_commit_mb": 27443.3,
+              "min_vram_free_mb": 1912.0,
+              "max_vram_used_mb": 6046.0,
+              "max_gpu_temp_c": 81.0,
+              "mean_gpu_temp_c": 70.48,
+              "max_gpu_power_w": 101.8,
+              "mean_gpu_power_w": 42.5,
+              "max_gpu_clock_mhz": 2640.0
+            },
+            "content": "K1=EMBER-2143\nK2=COBALT-5821\nK3=MAPLE-7364\nK4=QUARTZ-4198\nK5=CINDER-9052\nK6=HARBOR-2675\nK7=LUMEN-6483\nK8=ZENITH-3916"
+          },
+          "dec_probe_1": {
+            "status": "ok",
+            "error": "",
+            "finish_reason": "length",
+            "prompt_n": 48041,
+            "predicted_n": 256,
+            "ttft_s": 0.628,
+            "total_s": 11.891,
+            "prompt_ms": 549.16,
+            "prefill_tps": 162.07,
+            "decode_tps": 22.64,
+            "content_chars": 441,
+            "resource": {
+              "n_samples": 13,
+              "min_avail_phys_mb": 7230.4,
+              "min_avail_commit_mb": 27400.1,
+              "min_vram_free_mb": 1870.0,
+              "max_vram_used_mb": 6088.0,
+              "max_gpu_temp_c": 84.0,
+              "mean_gpu_temp_c": 81.38,
+              "max_gpu_power_w": 81.3,
+              "mean_gpu_power_w": 77.17,
+              "max_gpu_clock_mhz": 2625.0
+            }
+          },
+          "dec_probe_2": {
+            "status": "ok",
+            "error": "",
+            "finish_reason": "length",
+            "prompt_n": 48039,
+            "predicted_n": 256,
+            "ttft_s": 0.253,
+            "total_s": 11.133,
+            "prompt_ms": 192.754,
+            "prefill_tps": 155.64,
+            "decode_tps": 23.44,
+            "content_chars": 428,
+            "resource": {
+              "n_samples": 12,
+              "min_avail_phys_mb": 7219.1,
+              "min_avail_commit_mb": 27458.9,
+              "min_vram_free_mb": 1899.0,
+              "max_vram_used_mb": 6059.0,
+              "max_gpu_temp_c": 86.0,
+              "mean_gpu_temp_c": 83.17,
+              "max_gpu_power_w": 83.5,
+              "mean_gpu_power_w": 78.13,
+              "max_gpu_clock_mhz": 2625.0
+            }
+          }
+        },
+        "ready_s": 3.11,
+        "cooldown_before_start_s": 0.1,
+        "props_n_ctx": 65536,
+        "startup_vram_free_mb": 1991.0,
+        "fa_cuda_log_tail": "0.00.175.144 I srv  llama_server: initializing ...\n0.00.175.154 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)\n0.00.175.733 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)\n0.00.186.982 I srv    load_model: loading model '/path/to'\n0.00.494.526 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance\n0.02.648.860 I cmn          init: llama threadpool init, n_threads = 12\n0.02.861.059 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 65536, kv_unified = 'false'\n0.02.864.528 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)\n0.02.864.550 I srv  server_run_i: model loaded\n0.02.864.633 I srv  server_on_li: listening on http://127.0.0.1:9961",
+        "main_prompt_n": 47933,
+        "steady_decode_tps": 23.04,
+        "steady_decode_probes": [
+          22.64,
+          23.44
+        ],
+        "temp_stats_by_phase": {
+          "prefill_main": {
+            "max_gpu_temp_c": 79.0,
+            "mean_gpu_temp_c": 70.35,
+            "n_samples": 221
+          },
+          "probe_decode": {
+            "max_gpu_temp_c": 86.0,
+            "mean_gpu_temp_c": 82.24,
+            "n_samples": 25
+          }
+        },
+        "status": "ok",
+        "final_resource_peak": {
+          "n_samples": 254,
+          "min_avail_phys_mb": 2747.8,
+          "min_avail_commit_mb": 27400.1,
+          "min_vram_free_mb": 1870.0,
+          "max_vram_used_mb": 6088.0,
+          "max_gpu_temp_c": 86.0,
+          "mean_gpu_temp_c": 71.44,
+          "max_gpu_power_w": 101.8,
+          "mean_gpu_power_w": 45.47,
+          "max_gpu_clock_mhz": 2640.0
+        },
+        "abort_reason": null,
+        "finished_at": "2026-12-27T03:46:08+0800",
+        "tight_vram": false
+      },
+      {
+        "tag": "B_f16_faon",
+        "ctx": 65536,
+        "e_gpu": 13,
+        "kv": "f16",
+        "fa": "on",
+        "args": [
+          "-ngl",
+          "99",
+          "-fa",
+          "on",
+          "-ot",
+          "blk\\.(14|15|16|17|18|19|20|21|22|23|24|25|26|27)\\.ffn_.*_exps=CPU",
+          "-t",
+          "12",
+          "-tb",
+          "8",
+          "-b",
+          "512",
+          "-ub",
+          "128",
+          "-cram",
+          "512",
+          "-ctk",
+          "f16",
+          "-ctv",
+          "f16"
+        ],
+        "safety_thresholds": {
+          "min_avail_phys_mb": 300,
+          "min_avail_commit_mb": 2048,
+          "min_vram_free_mb": 250,
+          "max_gpu_temp_c_sustained": 86,
+          "sustained_hot_consecutive_samples": 3,
+          "max_gpu_temp_c_instant": 93,
+          "cooldown_before_start_c": 62
+        },
+        "started_at": "2026-12-27T03:46:11+0800",
+        "abort_stage": null,
+        "runs": {
+          "main": {
+            "status": "ok",
+            "error": "",
+            "finish_reason": "stop",
+            "prompt_n": 47933,
+            "predicted_n": 71,
+            "ttft_s": 177.287,
+            "total_s": 179.177,
+            "prompt_ms": 177252.218,
+            "prefill_tps": 270.42,
+            "decode_tps": 37.12,
+            "content_chars": 116,
+            "scores": {
+              "needle_hits": 8,
+              "pair_hits": 8,
+              "ordered_8_ok": true,
+              "pair_lines": 8,
+              "format_unique_line_ratio": 1.0
+            },
+            "resource": {
+              "n_samples": 198,
+              "min_avail_phys_mb": 2884.4,
+              "min_avail_commit_mb": 26291.3,
+              "min_vram_free_mb": 680.0,
+              "max_vram_used_mb": 7278.0,
+              "max_gpu_temp_c": 79.0,
+              "mean_gpu_temp_c": 70.6,
+              "max_gpu_power_w": 107.9,
+              "mean_gpu_power_w": 42.48,
+              "max_gpu_clock_mhz": 2640.0
+            },
+            "content": "K1=EMBER-2143\nK2=COBALT-5821\nK3=MAPLE-7364\nK4=QUARTZ-4198\nK5=CINDER-9052\nK6=HARBOR-2675\nK7=LUMEN-6483\nK8=ZENITH-3916"
+          },
+          "dec_probe_1": {
+            "status": "ok",
+            "error": "",
+            "finish_reason": "length",
+            "prompt_n": 48041,
+            "predicted_n": 256,
+            "ttft_s": 0.583,
+            "total_s": 7.348,
+            "prompt_ms": 481.771,
+            "prefill_tps": 184.74,
+            "decode_tps": 37.7,
+            "content_chars": 451,
+            "resource": {
+              "n_samples": 8,
+              "min_avail_phys_mb": 7570.2,
+              "min_avail_commit_mb": 26358.2,
+              "min_vram_free_mb": 680.0,
+              "max_vram_used_mb": 7278.0,
+              "max_gpu_temp_c": 73.0,
+              "mean_gpu_temp_c": 72.25,
+              "max_gpu_power_w": 49.4,
+              "mean_gpu_power_w": 48.91,
+              "max_gpu_clock_mhz": 2625.0
+            }
+          },
+          "dec_probe_2": {
+            "status": "ok",
+            "error": "",
+            "finish_reason": "length",
+            "prompt_n": 48039,
+            "predicted_n": 256,
+            "ttft_s": 0.288,
+            "total_s": 7.064,
+            "prompt_ms": 199.725,
+            "prefill_tps": 150.21,
+            "decode_tps": 37.64,
+            "content_chars": 420,
+            "resource": {
+              "n_samples": 8,
+              "min_avail_phys_mb": 7495.6,
+              "min_avail_commit_mb": 26358.7,
+              "min_vram_free_mb": 678.0,
+              "max_vram_used_mb": 7280.0,
+              "max_gpu_temp_c": 73.0,
+              "mean_gpu_temp_c": 72.12,
+              "max_gpu_power_w": 50.1,
+              "mean_gpu_power_w": 48.31,
+              "max_gpu_clock_mhz": 2625.0
+            }
+          }
+        },
+        "ready_s": 3.08,
+        "cooldown_before_start_s": 15.2,
+        "props_n_ctx": 65536,
+        "startup_vram_free_mb": 720.0,
+        "fa_cuda_log_tail": "0.00.138.939 I srv  llama_server: initializing ...\n0.00.138.948 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)\n0.00.139.505 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)\n0.00.144.244 I srv    load_model: loading model '/path/to'\n0.00.316.901 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 99, abort\n0.00.406.973 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance\n0.02.364.305 I cmn          init: llama threadpool init, n_threads = 12\n0.02.569.031 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 65536, kv_unified = 'false'\n0.02.572.476 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)\n0.02.572.504 I srv  server_run_i: model loaded\n0.02.572.582 I srv  server_on_li: listening on http://127.0.0.1:9961",
+        "main_prompt_n": 47933,
+        "steady_decode_tps": 37.67,
+        "steady_decode_probes": [
+          37.7,
+          37.64
+        ],
+        "temp_stats_by_phase": {
+          "prefill_main": {
+            "max_gpu_temp_c": 79.0,
+            "mean_gpu_temp_c": 70.59,
+            "n_samples": 196
+          },
+          "probe_decode": {
+            "max_gpu_temp_c": 73.0,
+            "mean_gpu_temp_c": 72.19,
+            "n_samples": 16
+          }
+        },
+        "status": "ok",
+        "final_resource_peak": {
+          "n_samples": 219,
+          "min_avail_phys_mb": 2884.4,
+          "min_avail_commit_mb": 26291.3,
+          "min_vram_free_mb": 678.0,
+          "max_vram_used_mb": 7280.0,
+          "max_gpu_temp_c": 79.0,
+          "mean_gpu_temp_c": 70.52,
+          "max_gpu_power_w": 107.9,
+          "mean_gpu_power_w": 42.27,
+          "max_gpu_clock_mhz": 2640.0
+        },
+        "abort_reason": null,
+        "finished_at": "2026-12-27T03:49:44+0800",
+        "tight_vram": false
+      },
+      {
+        "tag": "C1_f16_faoff",
+        "ctx": 65536,
+        "e_gpu": 13,
+        "kv": "f16",
+        "fa": "off",
+        "args": [
+          "-ngl",
+          "99",
+          "-fa",
+          "off",
+          "-ot",
+          "blk\\.(14|15|16|17|18|19|20|21|22|23|24|25|26|27)\\.ffn_.*_exps=CPU",
+          "-t",
+          "12",
+          "-tb",
+          "8",
+          "-b",
+          "512",
+          "-ub",
+          "128",
+          "-cram",
+          "512",
+          "-ctk",
+          "f16",
+          "-ctv",
+          "f16"
+        ],
+        "safety_thresholds": {
+          "min_avail_phys_mb": 300,
+          "min_avail_commit_mb": 2048,
+          "min_vram_free_mb": 250,
+          "max_gpu_temp_c_sustained": 86,
+          "sustained_hot_consecutive_samples": 3,
+          "max_gpu_temp_c_instant": 93,
+          "cooldown_before_start_c": 62
+        },
+        "started_at": "2026-12-27T03:49:47+0800",
+        "abort_stage": "startup",
+        "runs": {},
+        "exception": "RuntimeError: SAFETY_ABORT_DURING_START: 空闲显存 241.0 MiB < 250 MiB",
+        "status": "exception",
+        "final_resource_peak": {
+          "n_samples": 4,
+          "min_avail_phys_mb": 6570.3,
+          "min_avail_commit_mb": 25713.9,
+          "min_vram_free_mb": 241.0,
+          "max_vram_used_mb": 7717.0,
+          "max_gpu_temp_c": 63.0,
+          "mean_gpu_temp_c": 61.75,
+          "max_gpu_power_w": 22.6,
+          "mean_gpu_power_w": 15.7,
+          "max_gpu_clock_mhz": 2640.0
+        },
+        "abort_reason": "空闲显存 241.0 MiB < 250 MiB",
+        "finished_at": "2026-12-27T03:50:00+0800",
+        "tight_vram": false
+      },
+      {
+        "tag": "C2_f16_faoff",
+        "ctx": 65536,
+        "e_gpu": 13,
+        "kv": "f16",
+        "fa": "off",
+        "args": [
+          "-ngl",
+          "99",
+          "-fa",
+          "off",
+          "-ot",
+          "blk\\.(14|15|16|17|18|19|20|21|22|23|24|25|26|27)\\.ffn_.*_exps=CPU",
+          "-t",
+          "12",
+          "-tb",
+          "8",
+          "-b",
+          "512",
+          "-ub",
+          "128",
+          "-cram",
+          "512",
+          "-ctk",
+          "f16",
+          "-ctv",
+          "f16"
+        ],
+        "safety_thresholds": {
+          "min_avail_phys_mb": 300,
+          "min_avail_commit_mb": 2048,
+          "min_vram_free_mb": 250,
+          "max_gpu_temp_c_sustained": 86,
+          "sustained_hot_consecutive_samples": 3,
+          "max_gpu_temp_c_instant": 93,
+          "cooldown_before_start_c": 62
+        },
+        "started_at": "2026-12-27T03:50:03+0800",
+        "abort_stage": "startup",
+        "runs": {},
+        "exception": "RuntimeError: SAFETY_ABORT_DURING_START: 空闲显存 189.0 MiB < 250 MiB",
+        "status": "exception",
+        "final_resource_peak": {
+          "n_samples": 4,
+          "min_avail_phys_mb": 6119.0,
+          "min_avail_commit_mb": 25608.1,
+          "min_vram_free_mb": 189.0,
+          "max_vram_used_mb": 7769.0,
+          "max_gpu_temp_c": 62.0,
+          "mean_gpu_temp_c": 61.0,
+          "max_gpu_power_w": 23.1,
+          "mean_gpu_power_w": 16.06,
+          "max_gpu_clock_mhz": 2640.0
+        },
+        "abort_reason": "空闲显存 189.0 MiB < 250 MiB",
+        "finished_at": "2026-12-27T03:50:07+0800",
+        "tight_vram": false
+      }
+    ]
+  },
+  "e5_32k_recommended_f16": {
+    "ctx": 32768,
+    "e_gpu": 16,
+    "aggregate": {
+      "f16": {
+        "n_valid": 2,
+        "steady_decode_median_tps": 45.27,
+        "steady_decode_min_max": [
+          45.22,
+          45.33
+        ],
+        "all_steady_decodes": [
+          45.33,
+          45.22
+        ],
+        "prefill_tps_median": 328.45,
+        "short_decode_median_tps": 53.44,
+        "main_prompt_n": [
+          31721,
+          31721
+        ]
+      }
+    },
+    "runs": [
+      {
+        "tag": "run01_f16",
+        "ctx": 32768,
+        "e_gpu": 16,
+        "kv": "f16",
+        "fa": "on",
+        "args": [
+          "-ngl",
+          "99",
+          "-fa",
+          "on",
+          "-ot",
+          "blk\\.(17|18|19|20|21|22|23|24|25|26|27)\\.ffn_.*_exps=CPU",
+          "-t",
+          "12",
+          "-tb",
+          "8",
+          "-b",
+          "512",
+          "-ub",
+          "128",
+          "-cram",
+          "512",
+          "-ctk",
+          "f16",
+          "-ctv",
+          "f16"
+        ],
+        "safety_thresholds": {
+          "min_avail_phys_mb": 300,
+          "min_avail_commit_mb": 2048,
+          "min_vram_free_mb": 250,
+          "max_gpu_temp_c_sustained": 86,
+          "sustained_hot_consecutive_samples": 3,
+          "max_gpu_temp_c_instant": 93,
+          "cooldown_before_start_c": 62
+        },
+        "started_at": "2026-12-27T03:37:00+0800",
+        "abort_stage": null,
+        "runs": {
+          "main": {
+            "status": "ok",
+            "error": "",
+            "finish_reason": "stop",
+            "prompt_n": 31721,
+            "predicted_n": 71,
+            "ttft_s": 99.625,
+            "total_s": 101.198,
+            "prompt_ms": 99566.004,
+            "prefill_tps": 318.59,
+            "decode_tps": 44.55,
+            "content_chars": 116,
+            "scores": {
+              "needle_hits": 8,
+              "pair_hits": 8,
+              "ordered_8_ok": true,
+              "pair_lines": 8,
+              "format_unique_line_ratio": 1.0
+            },
+            "resource": {
+              "n_samples": 110,
+              "min_avail_phys_mb": 2705.1,
+              "min_avail_commit_mb": 26148.2,
+              "min_vram_free_mb": 644.0,
+              "max_vram_used_mb": 7314.0,
+              "max_gpu_temp_c": 78.0,
+              "mean_gpu_temp_c": 70.14,
+              "max_gpu_power_w": 97.3,
+              "mean_gpu_power_w": 42.21,
+              "max_gpu_clock_mhz": 2655.0
+            },
+            "content": "K1=EMBER-2143\nK2=COBALT-5821\nK3=MAPLE-7364\nK4=QUARTZ-4198\nK5=CINDER-9052\nK6=HARBOR-2675\nK7=LUMEN-6483\nK8=ZENITH-3916"
+          },
+          "dec_probe_1": {
+            "status": "ok",
+            "error": "",
+            "finish_reason": "length",
+            "prompt_n": 31829,
+            "predicted_n": 256,
+            "ttft_s": 0.442,
+            "total_s": 6.057,
+            "prompt_ms": 375.833,
+            "prefill_tps": 236.81,
+            "decode_tps": 45.42,
+            "content_chars": 430,
+            "resource": {
+              "n_samples": 6,
+              "min_avail_phys_mb": 7971.3,
+              "min_avail_commit_mb": 26319.3,
+              "min_vram_free_mb": 738.0,
+              "max_vram_used_mb": 7220.0,
+              "max_gpu_temp_c": 74.0,
+              "mean_gpu_temp_c": 72.5,
+              "max_gpu_power_w": 53.0,
+              "mean_gpu_power_w": 47.83,
+              "max_gpu_clock_mhz": 2625.0
+            }
+          },
+          "dec_probe_2": {
+            "status": "ok",
+            "error": "",
+            "finish_reason": "length",
+            "prompt_n": 31827,
+            "predicted_n": 256,
+            "ttft_s": 0.232,
+            "total_s": 5.87,
+            "prompt_ms": 152.087,
+            "prefill_tps": 197.26,
+            "decode_tps": 45.24,
+            "content_chars": 416,
+            "resource": {
+              "n_samples": 7,
+              "min_avail_phys_mb": 7956.6,
+              "min_avail_commit_mb": 26331.0,
+              "min_vram_free_mb": 736.0,
+              "max_vram_used_mb": 7222.0,
+              "max_gpu_temp_c": 74.0,
+              "mean_gpu_temp_c": 73.14,
+              "max_gpu_power_w": 52.2,
+              "mean_gpu_power_w": 50.72,
+              "max_gpu_clock_mhz": 2625.0
+            }
+          },
+          "followup_k9": {
+            "status": "ok",
+            "error": "",
+            "finish_reason": "stop",
+            "prompt_n": 31860,
+            "predicted_n": 40,
+            "ttft_s": 0.369,
+            "total_s": 1.237,
+            "prompt_ms": 333.547,
+            "prefill_tps": 191.88,
+            "decode_tps": 45.04,
+            "content_chars": 57,
+            "scores": {
+              "k9_absence_marked": true,
+              "k9_fake_code_assigned": false,
+              "k4_code_hit": true,
+              "k7_group_hit": true,
+              "retrieval_ok": true
+            },
+            "resource": {
+              "n_samples": 1,
+              "min_avail_phys_mb": 7952.2,
+              "min_avail_commit_mb": 26329.6,
+              "min_vram_free_mb": 736.0,
+              "max_vram_used_mb": 7222.0,
+              "max_gpu_temp_c": 73.0,
+              "mean_gpu_temp_c": 73.0,
+              "max_gpu_power_w": 45.3,
+              "mean_gpu_power_w": 45.27,
+              "max_gpu_clock_mhz": 2625.0
+            },
+            "content": "1）没有名为 K9 的位置锚点。\n2）K4 的验证码是 QUARTZ-4198。\n3）K7 的责任组是“青禾组”。"
+          },
+          "short_decode_18": {
+            "status": "ok",
+            "error": "",
+            "finish_reason": "length",
+            "prompt_n": 1901,
+            "predicted_n": 256,
+            "ttft_s": 5.065,
+            "total_s": 9.837,
+            "prompt_ms": 5046.453,
+            "prefill_tps": 360.65,
+            "decode_tps": 53.43,
+            "content_chars": 417,
+            "resource": {
+              "n_samples": 11,
+              "min_avail_phys_mb": 7947.5,
+              "min_avail_commit_mb": 26328.6,
+              "min_vram_free_mb": 736.0,
+              "max_vram_used_mb": 7222.0,
+              "max_gpu_temp_c": 74.0,
+              "mean_gpu_temp_c": 71.36,
+              "max_gpu_power_w": 90.0,
+              "mean_gpu_power_w": 49.19,
+              "max_gpu_clock_mhz": 2625.0
+            }
+          },
+          "short_decode_20": {
+            "status": "ok",
+            "error": "",
+            "finish_reason": "length",
+            "prompt_n": 2069,
+            "predicted_n": 256,
+            "ttft_s": 4.584,
+            "total_s": 9.361,
+            "prompt_ms": 4540.216,
+            "prefill_tps": 350.64,
+            "decode_tps": 53.39,
+            "content_chars": 432,
+            "resource": {
+              "n_samples": 10,
+              "min_avail_phys_mb": 7901.5,
+              "min_avail_commit_mb": 26282.1,
+              "min_vram_free_mb": 736.0,
+              "max_vram_used_mb": 7222.0,
+              "max_gpu_temp_c": 75.0,
+              "mean_gpu_temp_c": 71.7,
+              "max_gpu_power_w": 68.6,
+              "mean_gpu_power_w": 45.96,
+              "max_gpu_clock_mhz": 2625.0
+            }
+          }
+        },
+        "ready_s": 3.6,
+        "cooldown_before_start_s": 0.1,
+        "props_n_ctx": 32768,
+        "startup_vram_free_mb": 771.0,
+        "fa_cuda_log_tail": "0.00.145.165 I srv  llama_server: initializing ...\n0.00.145.174 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)\n0.00.145.724 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)\n0.00.154.898 I srv    load_model: loading model '/path/to'\n0.00.357.076 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 99, abort\n0.00.460.696 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance\n0.02.827.187 I cmn          init: llama threadpool init, n_threads = 12\n0.03.090.449 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 32768, kv_unified = 'false'\n0.03.093.785 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)\n0.03.093.810 I srv  server_run_i: model loaded\n0.03.093.879 I srv  server_on_li: listening on http://127.0.0.1:9961",
+        "calibrated_prompt_tokens": 31720,
+        "main_prompt_n": 31721,
+        "steady_decode_tps": 45.33,
+        "steady_decode_probes": [
+          45.42,
+          45.24
+        ],
+        "short_decode_tps": 53.41,
+        "temp_stats_by_phase": {
+          "prefill_main": {
+            "max_gpu_temp_c": 78.0,
+            "mean_gpu_temp_c": 70.12,
+            "n_samples": 109
+          },
+          "probe_decode": {
+            "max_gpu_temp_c": 74.0,
+            "mean_gpu_temp_c": 72.85,
+            "n_samples": 13
+          }
+        },
+        "status": "ok",
+        "final_resource_peak": {
+          "n_samples": 152,
+          "min_avail_phys_mb": 2705.1,
+          "min_avail_commit_mb": 26148.2,
+          "min_vram_free_mb": 644.0,
+          "max_vram_used_mb": 7314.0,
+          "max_gpu_temp_c": 78.0,
+          "mean_gpu_temp_c": 70.14,
+          "max_gpu_power_w": 97.3,
+          "mean_gpu_power_w": 42.62,
+          "max_gpu_clock_mhz": 2655.0
+        },
+        "abort_reason": null,
+        "finished_at": "2026-12-27T03:39:18+0800",
+        "tight_vram": false,
+        "run_index": 1
+      },
+      {
+        "tag": "run02_f16",
+        "ctx": 32768,
+        "e_gpu": 16,
+        "kv": "f16",
+        "fa": "on",
+        "args": [
+          "-ngl",
+          "99",
+          "-fa",
+          "on",
+          "-ot",
+          "blk\\.(17|18|19|20|21|22|23|24|25|26|27)\\.ffn_.*_exps=CPU",
+          "-t",
+          "12",
+          "-tb",
+          "8",
+          "-b",
+          "512",
+          "-ub",
+          "128",
+          "-cram",
+          "512",
+          "-ctk",
+          "f16",
+          "-ctv",
+          "f16"
+        ],
+        "safety_thresholds": {
+          "min_avail_phys_mb": 300,
+          "min_avail_commit_mb": 2048,
+          "min_vram_free_mb": 250,
+          "max_gpu_temp_c_sustained": 86,
+          "sustained_hot_consecutive_samples": 3,
+          "max_gpu_temp_c_instant": 93,
+          "cooldown_before_start_c": 62
+        },
+        "started_at": "2026-12-27T03:39:21+0800",
+        "abort_stage": null,
+        "runs": {
+          "main": {
+            "status": "ok",
+            "error": "",
+            "finish_reason": "stop",
+            "prompt_n": 31721,
+            "predicted_n": 71,
+            "ttft_s": 93.808,
+            "total_s": 95.384,
+            "prompt_ms": 93763.813,
+            "prefill_tps": 338.31,
+            "decode_tps": 44.47,
+            "content_chars": 116,
+            "scores": {
+              "needle_hits": 8,
+              "pair_hits": 8,
+              "ordered_8_ok": true,
+              "pair_lines": 8,
+              "format_unique_line_ratio": 1.0
+            },
+            "resource": {
+              "n_samples": 106,
+              "min_avail_phys_mb": 2823.4,
+              "min_avail_commit_mb": 26451.9,
+              "min_vram_free_mb": 738.0,
+              "max_vram_used_mb": 7220.0,
+              "max_gpu_temp_c": 78.0,
+              "mean_gpu_temp_c": 70.01,
+              "max_gpu_power_w": 105.2,
+              "mean_gpu_power_w": 42.82,
+              "max_gpu_clock_mhz": 2640.0
+            },
+            "content": "K1=EMBER-2143\nK2=COBALT-5821\nK3=MAPLE-7364\nK4=QUARTZ-4198\nK5=CINDER-9052\nK6=HARBOR-2675\nK7=LUMEN-6483\nK8=ZENITH-3916"
+          },
+          "dec_probe_1": {
+            "status": "ok",
+            "error": "",
+            "finish_reason": "length",
+            "prompt_n": 31829,
+            "predicted_n": 256,
+            "ttft_s": 0.43,
+            "total_s": 6.064,
+            "prompt_ms": 386.647,
+            "prefill_tps": 230.18,
+            "decode_tps": 45.27,
+            "content_chars": 430,
+            "resource": {
+              "n_samples": 6,
+              "min_avail_phys_mb": 8119.2,
+              "min_avail_commit_mb": 26498.0,
+              "min_vram_free_mb": 738.0,
+              "max_vram_used_mb": 7220.0,
+              "max_gpu_temp_c": 73.0,
+              "mean_gpu_temp_c": 72.33,
+              "max_gpu_power_w": 80.0,
+              "mean_gpu_power_w": 55.45,
+              "max_gpu_clock_mhz": 2625.0
+            }
+          },
+          "dec_probe_2": {
+            "status": "ok",
+            "error": "",
+            "finish_reason": "length",
+            "prompt_n": 31827,
+            "predicted_n": 256,
+            "ttft_s": 0.217,
+            "total_s": 5.863,
+            "prompt_ms": 158.795,
+            "prefill_tps": 188.92,
+            "decode_tps": 45.17,
+            "content_chars": 416,
+            "resource": {
+              "n_samples": 7,
+              "min_avail_phys_mb": 8105.5,
+              "min_avail_commit_mb": 26500.8,
+              "min_vram_free_mb": 736.0,
+              "max_vram_used_mb": 7222.0,
+              "max_gpu_temp_c": 73.0,
+              "mean_gpu_temp_c": 72.29,
+              "max_gpu_power_w": 55.1,
+              "mean_gpu_power_w": 49.29,
+              "max_gpu_clock_mhz": 2625.0
+            }
+          },
+          "followup_k9": {
+            "status": "ok",
+            "error": "",
+            "finish_reason": "stop",
+            "prompt_n": 31860,
+            "predicted_n": 40,
+            "ttft_s": 0.424,
+            "total_s": 1.287,
+            "prompt_ms": 349.064,
+            "prefill_tps": 183.35,
+            "decode_tps": 45.25,
+            "content_chars": 57,
+            "scores": {
+              "k9_absence_marked": true,
+              "k9_fake_code_assigned": false,
+              "k4_code_hit": true,
+              "k7_group_hit": true,
+              "retrieval_ok": true
+            },
+            "resource": {
+              "n_samples": 1,
+              "min_avail_phys_mb": 8101.2,
+              "min_avail_commit_mb": 26509.6,
+              "min_vram_free_mb": 736.0,
+              "max_vram_used_mb": 7222.0,
+              "max_gpu_temp_c": 70.0,
+              "mean_gpu_temp_c": 70.0,
+              "max_gpu_power_w": 32.3,
+              "mean_gpu_power_w": 32.31,
+              "max_gpu_clock_mhz": 2625.0
+            },
+            "content": "1）没有名为 K9 的位置锚点。\n2）K4 的验证码是 QUARTZ-4198。\n3）K7 的责任组是“青禾组”。"
+          },
+          "short_decode_18": {
+            "status": "ok",
+            "error": "",
+            "finish_reason": "length",
+            "prompt_n": 1901,
+            "predicted_n": 256,
+            "ttft_s": 5.025,
+            "total_s": 9.795,
+            "prompt_ms": 5003.308,
+            "prefill_tps": 363.76,
+            "decode_tps": 53.46,
+            "content_chars": 417,
+            "resource": {
+              "n_samples": 11,
+              "min_avail_phys_mb": 8084.9,
+              "min_avail_commit_mb": 26500.2,
+              "min_vram_free_mb": 736.0,
+              "max_vram_used_mb": 7222.0,
+              "max_gpu_temp_c": 72.0,
+              "mean_gpu_temp_c": 71.0,
+              "max_gpu_power_w": 62.2,
+              "mean_gpu_power_w": 45.98,
+              "max_gpu_clock_mhz": 2625.0
+            }
+          },
+          "short_decode_20": {
+            "status": "ok",
+            "error": "",
+            "finish_reason": "length",
+            "prompt_n": 2069,
+            "predicted_n": 256,
+            "ttft_s": 4.52,
+            "total_s": 9.289,
+            "prompt_ms": 4467.591,
+            "prefill_tps": 356.34,
+            "decode_tps": 53.47,
+            "content_chars": 432,
+            "resource": {
+              "n_samples": 10,
+              "min_avail_phys_mb": 7973.6,
+              "min_avail_commit_mb": 26397.9,
+              "min_vram_free_mb": 736.0,
+              "max_vram_used_mb": 7222.0,
+              "max_gpu_temp_c": 74.0,
+              "mean_gpu_temp_c": 71.4,
+              "max_gpu_power_w": 48.7,
+              "mean_gpu_power_w": 41.83,
+              "max_gpu_clock_mhz": 2625.0
+            }
+          }
+        },
+        "ready_s": 3.07,
+        "cooldown_before_start_s": 10.2,
+        "props_n_ctx": 32768,
+        "startup_vram_free_mb": 776.0,
+        "fa_cuda_log_tail": "0.00.145.569 I srv  llama_server: initializing ...\n0.00.145.579 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)\n0.00.146.152 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)\n0.00.154.761 I srv    load_model: loading model '/path/to'\n0.00.324.077 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 99, abort\n0.00.411.772 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance\n0.02.586.469 I cmn          init: llama threadpool init, n_threads = 12\n0.02.996.149 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 32768, kv_unified = 'false'\n0.03.000.155 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)\n0.03.000.208 I srv  server_run_i: model loaded\n0.03.000.288 I srv  server_on_li: listening on http://127.0.0.1:9961",
+        "main_prompt_n": 31721,
+        "steady_decode_tps": 45.22,
+        "steady_decode_probes": [
+          45.27,
+          45.17
+        ],
+        "short_decode_tps": 53.47,
+        "temp_stats_by_phase": {
+          "prefill_main": {
+            "max_gpu_temp_c": 78.0,
+            "mean_gpu_temp_c": 69.98,
+            "n_samples": 104
+          },
+          "probe_decode": {
+            "max_gpu_temp_c": 73.0,
+            "mean_gpu_temp_c": 72.31,
+            "n_samples": 13
+          }
+        },
+        "status": "ok",
+        "final_resource_peak": {
+          "n_samples": 146,
+          "min_avail_phys_mb": 2823.4,
+          "min_avail_commit_mb": 26397.9,
+          "min_vram_free_mb": 736.0,
+          "max_vram_used_mb": 7222.0,
+          "max_gpu_temp_c": 78.0,
+          "mean_gpu_temp_c": 70.1,
+          "max_gpu_power_w": 105.2,
+          "mean_gpu_power_w": 42.87,
+          "max_gpu_clock_mhz": 2640.0
+        },
+        "abort_reason": null,
+        "finished_at": "2026-12-27T03:41:43+0800",
+        "tight_vram": false,
+        "run_index": 2
+      }
+    ]
+  },
+  "e6_f16_slot_persistence": {
+    "experiment": "E6_f16_slot_persist",
+    "started_at": "2026-12-27T03:50:24+0800",
+    "safety_thresholds": {
+      "min_avail_phys_mb": 300,
+      "min_avail_commit_mb": 2048,
+      "min_vram_free_mb": 250,
+      "max_gpu_temp_c_sustained": 86,
+      "sustained_hot_consecutive_samples": 3,
+      "max_gpu_temp_c_instant": 93,
+      "cooldown_before_start_c": 62
+    },
+    "cold_prefill": {
+      "status": "ok",
+      "error": "",
+      "finish_reason": "stop",
+      "prompt_n": 27353,
+      "predicted_n": 71,
+      "ttft_s": 98.367,
+      "total_s": 100.085,
+      "prompt_ms": 98340.47,
+      "prefill_tps": 278.15,
+      "decode_tps": 40.79,
+      "content_chars": 116,
+      "scores": {
+        "needle_hits": 8,
+        "pair_hits": 8,
+        "ordered_8_ok": true,
+        "pair_lines": 8,
+        "format_unique_line_ratio": 1.0
+      },
+      "resource": {
+        "n_samples": 111,
+        "min_avail_phys_mb": 2840.9,
+        "min_avail_commit_mb": 26375.6,
+        "min_vram_free_mb": 967.0,
+        "max_vram_used_mb": 6991.0,
+        "max_gpu_temp_c": 77.0,
+        "mean_gpu_temp_c": 68.47,
+        "max_gpu_power_w": 91.1,
+        "mean_gpu_power_w": 39.95,
+        "max_gpu_clock_mhz": 2655.0
+      }
+    },
+    "save_s": 0.791,
+    "slot_file_bytes": 786711748,
+    "save_prompt_n": 27353,
+    "run1_peak": {
+      "n_samples": 117,
+      "min_avail_phys_mb": 2840.9,
+      "min_avail_commit_mb": 26375.6,
+      "min_vram_free_mb": 967.0,
+      "max_vram_used_mb": 6991.0,
+      "max_gpu_temp_c": 77.0,
+      "mean_gpu_temp_c": 68.02,
+      "max_gpu_power_w": 91.1,
+      "mean_gpu_power_w": 38.71,
+      "max_gpu_clock_mhz": 2655.0
+    },
+    "restart_ready_s": 3.07,
+    "restore_s": 0.344,
+    "post_restore_query": {
+      "status": "ok",
+      "error": "",
+      "finish_reason": "stop",
+      "prompt_n": 27467,
+      "predicted_n": 18,
+      "ttft_s": 0.937,
+      "total_s": 1.36,
+      "prompt_ms": 907.599,
+      "prefill_tps": 104.67,
+      "decode_tps": 40.27,
+      "content_chars": 28,
+      "resource": {
+        "n_samples": 1,
+        "min_avail_phys_mb": 3019.6,
+        "min_avail_commit_mb": 26429.1,
+        "min_vram_free_mb": 991.0,
+        "max_vram_used_mb": 6967.0,
+        "max_gpu_temp_c": 63.0,
+        "mean_gpu_temp_c": 63.0,
+        "max_gpu_power_w": 18.8,
+        "mean_gpu_power_w": 18.83,
+        "max_gpu_clock_mhz": 2175.0
+      },
+      "k3_ok": true,
+      "k6_ok": true,
+      "content": "K3=MAPLE-7364\nK6=HARBOR-2675"
+    },
+    "run2_peak": {
+      "n_samples": 7,
+      "min_avail_phys_mb": 3019.6,
+      "min_avail_commit_mb": 26429.1,
+      "min_vram_free_mb": 991.0,
+      "max_vram_used_mb": 6967.0,
+      "max_gpu_temp_c": 63.0,
+      "mean_gpu_temp_c": 62.43,
+      "max_gpu_power_w": 21.8,
+      "mean_gpu_power_w": 16.34,
+      "max_gpu_clock_mhz": 2610.0
+    },
+    "finished_at": "2026-12-27T03:52:23+0800"
+  },
+  "historical_exploratory_ceiling_f16_n1": {
+    "q4km64_f16kv_e13": {
+      "ctx_window": 65536,
+      "target_prompt": 65088,
+      "args": [
+        "-ngl",
+        "99",
+        "-fa",
+        "on",
+        "-ot",
+        "blk\\.(14|15|16|17|18|19|20|21|22|23|24|25|26|27)\\.ffn_.*_exps=CPU",
+        "-ctk",
+        "f16",
+        "-ctv",
+        "f16",
+        "-t",
+        "12",
+        "-tb",
+        "12",
+        "-b",
+        "1024",
+        "-ub",
+        "256",
+        "-cram",
+        "512"
+      ],
+      "prompt_n": 65069,
+      "prefill_tps": 393.84,
+      "ttft_s": 165.291,
+      "steady_decode_tps": 31.8,
+      "needle_scores": {
+        "needle_hits": 8,
+        "pair_hits": 8,
+        "ordered_8_ok": true,
+        "pair_lines": 8,
+        "format_unique_line_ratio": 1.0
+      },
+      "min_vram_free_mb": 587.0,
+      "decode_temp_max_c": 75.0,
+      "note": "single-seed exploratory run (different expert counts per tier); controlled N=3 comparison is in phase1"
+    },
+    "q4km96_f16kv_e10": {
+      "ctx_window": 98304,
+      "target_prompt": 97856,
+      "args": [
+        "-ngl",
+        "99",
+        "-fa",
+        "on",
+        "-ot",
+        "blk\\.(11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27)\\.ffn_.*_exps=CPU",
+        "-ctk",
+        "f16",
+        "-ctv",
+        "f16",
+        "-t",
+        "12",
+        "-tb",
+        "8",
+        "-b",
+        "512",
+        "-ub",
+        "128",
+        "-cram",
+        "512"
+      ],
+      "prompt_n": 97829,
+      "prefill_tps": 198.14,
+      "ttft_s": 493.824,
+      "steady_decode_tps": 26.08,
+      "needle_scores": {
+        "needle_hits": 8,
+        "pair_hits": 8,
+        "ordered_8_ok": true,
+        "pair_lines": 8,
+        "format_unique_line_ratio": 1.0
+      },
+      "min_vram_free_mb": 567.0,
+      "decode_temp_max_c": 75.0,
+      "note": "single-seed exploratory run (different expert counts per tier); controlled N=3 comparison is in phase1"
+    },
+    "q4km128_f16kv_e7": {
+      "ctx_window": 131072,
+      "target_prompt": 130624,
+      "args": [
+        "-ngl",
+        "99",
+        "-fa",
+        "on",
+        "-ot",
+        "blk\\.(8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27)\\.ffn_.*_exps=CPU",
+        "-ctk",
+        "f16",
+        "-ctv",
+        "f16",
+        "-t",
+        "12",
+        "-tb",
+        "8",
+        "-b",
+        "512",
+        "-ub",
+        "128",
+        "-cram",
+        "512"
+      ],
+      "prompt_n": 130589,
+      "prefill_tps": 162.52,
+      "ttft_s": 803.631,
+      "steady_decode_tps": 22.36,
+      "needle_scores": {
+        "needle_hits": 8,
+        "pair_hits": 8,
+        "ordered_8_ok": true,
+        "pair_lines": 8,
+        "format_unique_line_ratio": 1.0
+      },
+      "min_vram_free_mb": 505.0,
+      "decode_temp_max_c": 78.0,
+      "note": "single-seed exploratory run (different expert counts per tier); controlled N=3 comparison is in phase1"
+    }
+  },
+  "kv_slot_persistence_q4_historical": {
+    "cold_prefill_prompt_ms": 31649.276,
+    "save_http_s": 1.0859,
+    "slot_file_bytes": 222257284,
+    "restart_ready_s": 6.69,
+    "restore_http_s": 0.7328,
+    "post_restore_ttft_s": 1.88,
+    "post_restore_prompt_ms": 1839.429,
+    "post_restore_answers_correct": true
+  },
+  "moe_cache_negative_result": {
+    "ctx": 65536,
+    "prompt_n": 65069,
+    "prefill_tps": 271.22,
+    "decode_256_tps": 19.4,
+    "needle_hits": 8,
+    "note": "MoE cache moe-cache-mib=3072 cpu-share=0.85 gave no decode gain vs 19.55 t/s static q4 and slower prefill"
+  }
+}

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 440" width="860" height="440" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif">
+<rect width="860" height="440" fill="#ffffff" rx="8"/>
+<text x="32" y="36" font-size="18" font-weight="700" fill="#1f2937">KV Cache Type A/B at 48K — 64K Window, E_gpu=13, -t 12 (Q4_K_M)</text>
+<text x="32" y="60" font-size="12.5" fill="#6b7280">Fixed ~48K prompt, expert offload and threads; only -ctk/-ctv differs. Interleaved cold starts cancel thermal drift.</text>
+<line x1="80" y1="365.0" x2="820" y2="365.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="70" y="369.0" font-size="11" fill="#6b7280" text-anchor="end">0</text>
+<line x1="80" y1="311.0" x2="820" y2="311.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="70" y="315.0" font-size="11" fill="#6b7280" text-anchor="end">10</text>
+<line x1="80" y1="257.0" x2="820" y2="257.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="70" y="261.0" font-size="11" fill="#6b7280" text-anchor="end">20</text>
+<line x1="80" y1="203.0" x2="820" y2="203.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="70" y="207.0" font-size="11" fill="#6b7280" text-anchor="end">30</text>
+<line x1="80" y1="149.0" x2="820" y2="149.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="70" y="153.0" font-size="11" fill="#6b7280" text-anchor="end">40</text>
+<line x1="80" y1="95.0" x2="820" y2="95.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="70" y="99.0" font-size="11" fill="#6b7280" text-anchor="end">50</text>
+<line x1="80" y1="230.0" x2="820" y2="230.0" stroke="#059669" stroke-width="2" stroke-dasharray="6,4"/>
+<text x="820" y="224.0" font-size="11.5" font-weight="600" fill="#059669" text-anchor="end">25 t/s target</text>
+<rect x="147.3" y="246.8" width="52" height="118.2" fill="#e11d48" rx="4" opacity="0.9"/>
+<text x="173.3" y="266.8" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">21.88</text>
+<rect x="207.3" y="174.5" width="52" height="190.5" fill="#2563eb" rx="4" opacity="0.9"/>
+<text x="233.3" y="166.5" font-size="12" font-weight="700" fill="#1f2937" text-anchor="middle">35.28</text>
+<text x="199.3" y="389" font-size="12" fill="#6b7280" text-anchor="middle">Pair 1</text>
+<rect x="394.0" y="246.5" width="52" height="118.5" fill="#e11d48" rx="4" opacity="0.9"/>
+<text x="420.0" y="266.5" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">21.94</text>
+<rect x="454.0" y="175.0" width="52" height="190.0" fill="#2563eb" rx="4" opacity="0.9"/>
+<text x="480.0" y="167.0" font-size="12" font-weight="700" fill="#1f2937" text-anchor="middle">35.19</text>
+<text x="446.0" y="389" font-size="12" fill="#6b7280" text-anchor="middle">Pair 2</text>
+<rect x="640.7" y="247.6" width="52" height="117.4" fill="#e11d48" rx="4" opacity="0.9"/>
+<text x="666.7" y="267.6" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">21.74</text>
+<rect x="700.7" y="177.1" width="52" height="187.9" fill="#2563eb" rx="4" opacity="0.9"/>
+<text x="726.7" y="169.1" font-size="12" font-weight="700" fill="#1f2937" text-anchor="middle">34.79</text>
+<text x="692.7" y="389" font-size="12" fill="#6b7280" text-anchor="middle">Pair 3</text>
+<rect x="280" y="74" width="14" height="14" fill="#e11d48" rx="3"/><text x="300" y="86" font-size="12" fill="#1f2937">q4_0 KV (VEC dequant path)</text>
+<rect x="530" y="74" width="14" height="14" fill="#2563eb" rx="3"/><text x="550" y="86" font-size="12" fill="#1f2937">f16 KV (tile-based FlashAttention MMA)</text>
+<text x="80" y="410" font-size="14" font-weight="700" fill="#1f2937">Median steady decode: q4_0 = 21.88 t/s  vs  f16 = 35.19 t/s  (n=3 each)</text>
+<text x="80" y="430" font-size="12.5" fill="#059669">Speedup: +60.8% from KV precision alone (weights identical)</text>
+</svg>
