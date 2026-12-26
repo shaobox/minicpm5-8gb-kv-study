@@ -30,6 +30,8 @@
 
 ---
 
+> **后续进展（2026-12-27 更新）：** 本文实测基于 llama.cpp `b13171`（commit `88405c1af`，2026-12-10）。此后上游已于 2026-12-14 合并 PR [#31234](https://github.com/ggml-org/llama.cpp/pull/31234)（让 `q4_0`/`q8_0` 的 K/V 直接进入 CUDA flash-attention tile kernel），PR [#30792](https://github.com/ggml-org/llama.cpp/pull/30792) 也已收窄为非对称 `f16 K / q8_0 V`。因此在 2026-12-14 之后的新版本上，文中 `q4_0` 与 `f16` 的差距可能会缩小甚至消失，请以你自己所用版本的实测为准。
+
 ## 1. 核心发现
 
 1. **在 Ada Lovelace（`sm_89`）上，量化 KV 不是解码加速的免费午餐，而是一笔"显存换速度"的权衡。**

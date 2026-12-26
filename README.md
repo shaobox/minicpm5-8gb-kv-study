@@ -9,6 +9,8 @@ A reproducible benchmark study of running OpenBMB's **MiniCPM5-15B-A2.5B (offici
 
 ![KV A/B benchmark](figures/kv_type_ab_speed.svg)
 
+> **Update (2026-12-27):** These measurements were taken on llama.cpp `b13171` (commit `88405c1af`, 2026-12-10). After that date, upstream merged PR [#31234](https://github.com/ggml-org/llama.cpp/pull/31234) (2026-12-14), which lets `q4_0`/`q8_0` K/V be read natively by the CUDA flash-attention tile kernel, and PR [#30792](https://github.com/ggml-org/llama.cpp/pull/30792) has since been narrowed to the asymmetric `f16 K / q8_0 V` case. The `q4_0`-vs-`f16` gap reported here may therefore be smaller or gone on builds newer than 2026-12-14 — re-benchmark on your own build before choosing a KV type.
+
 ## 1. Key Findings
 
 1. **Quantized KV is not a free lunch for decode speed on Ada GPUs — it is a KV-precision reallocation trade-off.**  
